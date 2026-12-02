@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MANTIS — 3D Factory &amp; Warehouse Console · Light Edition</title>
+  <meta name="description" content="MANTIS light edition: a 3D factory plan plus a compact warehouse operating system — locate any pallet, optimise pick paths, scan inbound pallets and act on inventory insights. Demo data runs in your browser.">
+  <meta name="theme-color" content="#eef3fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Cpath d='M9 25V9M16 25V9M23 25V9' stroke='%238da2c7' stroke-width='1.8'/%3E%3Cpath d='M8 14h16M8 19h16' stroke='%237fa6f5' stroke-width='1.8'/%3E%3Crect x='17.3' y='15.2' width='4.4' height='3' rx='.6' fill='%232f7cf6'/%3E%3C/svg%3E">
+</head>
+<body class="is-booting">
+  <div class="intro" id="intro"><div class="intro-c"><svg viewBox="0 0 32 32" class="logo-mark" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#ffffff" stroke="rgba(60,90,160,.22)"/><path d="M9 24V9M16 24V9M23 24V9" stroke="#8da2c7" stroke-width="1.6"/><path d="M8 14h16M8 19h16" stroke="#7fa6f5" stroke-width="1.6"/><rect x="17.3" y="15.2" width="4.4" height="3" rx=".6" fill="#2f7cf6"/><path d="M19.5 15V4" stroke="url(#rlg0)" stroke-width="2.4" stroke-linecap="round"/><defs><linearGradient id="rlg0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7cf6"/><stop offset="1" stop-color="#2f7cf6" stop-opacity="0"/></linearGradient></defs></svg><div class="intro-word"><span style="animation-delay:60ms">R</span><span style="animation-delay:98ms">A</span><span style="animation-delay:136ms">C</span><span style="animation-delay:174ms">K</span><span style="animation-delay:212ms">L</span><span style="animation-delay:250ms">I</span><span style="animation-delay:288ms">G</span><span style="animation-delay:326ms">H</span><span style="animation-delay:364ms">T</span></div><div class="intro-tag" id="intro-tag">Every pallet, in plain sight.</div><div class="intro-bar"><i></i></div></div></div>
+  <script>(function(){try{var q=/[?&]lang=(ru|en)/.exec(location.search),s=null;try{s=JSON.parse(localStorage.getItem('warehouse:v1')||'null')}catch(e){}var l=q?q[1]:(s&&s.prefs&&s.prefs.lang)||((navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en');document.documentElement.lang=l;if(l==='ru')document.getElementById('intro-tag').textContent='Каждая паллета — на виду.'}catch(e){}})();</script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
