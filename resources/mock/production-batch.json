@@ -1,0 +1,893 @@
+{
+  "$metadata": {
+    "description": "生产批次排期主数据：生产批次、批次 SKU 数量与工场工序排期",
+    "generatedAt": "2026-12-01T19:55:00+08:00",
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "sourceDatabases": [
+      "mantis_mssql_pmc_po"
+    ],
+    "recordCounts": {
+      "productionBatches": 11,
+      "productionBatchSkuItems": 29,
+      "productionBatchSchedules": 32
+    }
+  },
+  "productionBatches": [
+    {
+      "id": "20000004-0000-4000-8000-00000003bac1",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "HH26-2382",
+      "isEffective": true,
+      "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003bac0",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "AA26-1530",
+      "isEffective": true,
+      "modelId": "d5b0a0e7-bfca-4661-be5b-d31239163740"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003babf",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "HH26-2381",
+      "isEffective": true,
+      "modelId": "0e9b765d-cd8c-49e3-9b21-c771022b8806"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003baad",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "HH26-2376",
+      "isEffective": true,
+      "modelId": "6adf3977-d819-4ff6-aafa-14f44a7dd2d9"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003baac",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "HH26-2375",
+      "isEffective": true,
+      "modelId": "a7bd3d41-fba3-42db-818b-8f36acc6aa0b"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003baa3",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "MH26-1086",
+      "isEffective": true,
+      "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003ba97",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "AA26-1516",
+      "isEffective": true,
+      "modelId": "6a84f429-322a-42d0-8646-6906c3fe12fc"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003ba8f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "FL-262209",
+      "isEffective": true,
+      "modelId": "a472839b-87c4-49a0-a135-ab70151ebe6a"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003ba82",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "MW26-0531",
+      "isEffective": true,
+      "modelId": "1bfbda94-3e7e-4150-825b-5471961f58c8"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003bab4",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "AA26-1526",
+      "isEffective": true,
+      "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+    },
+    {
+      "id": "20000004-0000-4000-8000-00000003ba6f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "batchNumber": "AW26-0067",
+      "isEffective": true,
+      "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+    }
+  ],
+  "productionBatchSkuItems": [
+    {
+      "id": "20000005-0000-4000-8000-00000003bac1",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 300,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac1",
+      "modelSkuId": "0360ef54-23da-449e-8cff-965932318a8e"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000101",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 200,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac1",
+      "modelSkuId": "a6309c70-ee29-4ad4-a8dd-f7f1f3d9ec5d"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003bac0",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 200,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0",
+      "modelSkuId": "bcf70e20-9ea9-4485-8885-5a498778286c"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000102",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0",
+      "modelSkuId": "7670acf1-5525-4f77-aa12-b02c5049125b"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000103",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0",
+      "modelSkuId": "6936e3da-5604-4377-813e-4b6d37525124"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003babf",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 500,
+      "productionBatchId": "20000004-0000-4000-8000-00000003babf",
+      "modelSkuId": "4c94987d-73f4-4dcc-8528-38fe572474fb"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003baad",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 500,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baad",
+      "modelSkuId": "a88af992-9901-43e4-8691-c53c39090bb9"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003baac",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 200,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac",
+      "modelSkuId": "7b22f71f-ee1d-4615-8086-b7e4f3f9e33a"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000104",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac",
+      "modelSkuId": "1d6505c7-8eb1-4012-beaf-9a777692b8a3"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000105",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac",
+      "modelSkuId": "b3298567-a19e-4a87-ab82-9afb0d8c4a31"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000106",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3",
+      "modelSkuId": "25fc1987-f9cf-4b08-a1c6-768f6b7a9b98"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000107",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3",
+      "modelSkuId": "98d84de5-5aac-49b6-8cfa-f031d431d037"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000108",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3",
+      "modelSkuId": "2aef8b4d-c362-49c3-80e1-f217c58ecf62"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003baa3",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3",
+      "modelSkuId": "b55813e2-4140-4e6f-81db-7570cec9b5b8"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003ba97",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 200,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97",
+      "modelSkuId": "2d6d8503-58f9-4b24-bad3-77658255893c"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000109",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97",
+      "modelSkuId": "1e69a4f9-ec27-4508-a23e-fccfc65e0cf2"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000110",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97",
+      "modelSkuId": "8b45211b-b2d7-4f71-89ba-41a1255b5709"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003ba8f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 250,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f",
+      "modelSkuId": "e86dcea6-d306-4d26-b7f2-152732669363"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000111",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f",
+      "modelSkuId": "d1d4d53e-b752-4ea4-94e2-7b687526cf9e"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000112",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f",
+      "modelSkuId": "22f80e3a-78e2-4e1e-a9eb-f6efdd295841"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003ba82",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82",
+      "modelSkuId": "353cab5f-5ca8-425a-8a29-e4a4c037fbf1"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000113",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82",
+      "modelSkuId": "05f4e667-50a1-4ebc-aed2-83023a4076cf"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000114",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82",
+      "modelSkuId": "72320d2e-f1e1-4524-a619-4cb1cb4f8c0e"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000115",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82",
+      "modelSkuId": "d288b3b6-efeb-4d45-be1c-1f0d439ec902"
+    },
+    {
+      "id": "20000005-0000-4000-8000-00000003bab4",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 250,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4",
+      "modelSkuId": "0bfbcefa-840b-4387-9bc4-b8cc238589a7"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000116",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 150,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4",
+      "modelSkuId": "6d6cf1d5-f530-466d-b09d-6c59a2769d19"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000117",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 100,
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4",
+      "modelSkuId": "d9c591c5-70ab-4d51-a039-d1ce7850b5dc"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000118",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 12,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba6f",
+      "modelSkuId": "0bfbcefa-840b-4387-9bc4-b8cc238589a7"
+    },
+    {
+      "id": "20000005-0000-4000-8000-000000000119",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "quantity": 8,
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba6f",
+      "modelSkuId": "6d6cf1d5-f530-466d-b09d-6c59a2769d19"
+    }
+  ],
+  "productionBatchSchedules": [
+    {
+      "id": "20000006-0000-4000-8000-000000000101",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "CUTTING",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac1"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003bac1",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000903",
+        "code": "SF-2307",
+        "name": "金架生產-表II"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac1"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000102",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac1"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000103",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "CUTTING",
+      "plannedStartDate": "2026-09-20",
+      "plannedFinishDate": "2026-09-21",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fe",
+        "code": "SF-2302",
+        "name": "啤架生產-注塑"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000104",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "COLORING",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fc",
+        "code": "SF-2300",
+        "name": "啤架生產-加色"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003bac0",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bac0"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000105",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "CUTTING",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003babf"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003babf",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003babf"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000106",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003babf"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003baad",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baad"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000107",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "POLISHING",
+      "plannedStartDate": "2026-09-25",
+      "plannedFinishDate": "2026-09-26",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baad"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000108",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-27",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baad"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003baac",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000109",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "COLORING",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-27",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000904",
+        "code": "SF-2308",
+        "name": "金架生產-加色"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000110",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-27",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baac"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003baa3",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-24",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000111",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "POLISHING",
+      "plannedStartDate": "2026-09-25",
+      "plannedFinishDate": "2026-09-26",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000112",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "COLORING",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-27",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000904",
+        "code": "SF-2308",
+        "name": "金架生產-加色"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000113",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 4,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-27",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003baa3"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000114",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "CUTTING",
+      "plannedStartDate": "2026-09-20",
+      "plannedFinishDate": "2026-09-21",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fe",
+        "code": "SF-2302",
+        "name": "啤架生產-注塑"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003ba97",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-22",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fd",
+        "code": "SF-2301",
+        "name": "啤架生產-裝配"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000115",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008ff",
+        "code": "SF-2303",
+        "name": "啤架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba97"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000116",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "POLISHING",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003ba8f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "COLORING",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-26",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000904",
+        "code": "SF-2308",
+        "name": "金架生產-加色"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000117",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-27",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba8f"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003ba82",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "SOLDERING",
+      "plannedStartDate": "2026-09-22",
+      "plannedFinishDate": "2026-09-25",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000118",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-26",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba82"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000119",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "CUTTING",
+      "plannedStartDate": "2026-09-20",
+      "plannedFinishDate": "2026-09-21",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fe",
+        "code": "SF-2302",
+        "name": "啤架生產-注塑"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000120",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fd",
+        "code": "SF-2301",
+        "name": "啤架生產-裝配"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003bab4",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 3,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-23",
+      "plannedFinishDate": "2026-09-28",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003bab4"
+    },
+    {
+      "id": "20000006-0000-4000-8000-000000000121",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 1,
+      "processType": "ASSEMBLY",
+      "plannedStartDate": "2026-09-21",
+      "plannedFinishDate": "2026-09-22",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008fd",
+        "code": "SF-2301",
+        "name": "啤架生產-裝配"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba6f"
+    },
+    {
+      "id": "20000006-0000-4000-8000-00000003ba6f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "pmc.planning",
+      "createdAt": "2026-09-15T09:00:00Z",
+      "sequence": 2,
+      "processType": "PACKAGING",
+      "plannedStartDate": "2026-09-22",
+      "plannedFinishDate": "2026-09-29",
+      "shopFloor": {
+        "id": "10000001-0000-4000-8000-0000000008ff",
+        "code": "SF-2303",
+        "name": "啤架生產-包裝"
+      },
+      "productionBatchId": "20000004-0000-4000-8000-00000003ba6f"
+    }
+  ]
+}

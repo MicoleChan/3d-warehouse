@@ -1,0 +1,1896 @@
+{
+  "$metadata": {
+    "description": "Stage 4 仓库发货：11份 WarehouseDispatch 与明细（覆盖 INTEGRATED 2.4a 集结发料与 ZONE_DIRECT 2.4b 分区直发及可退回超发）",
+    "generatedAt": "2026-11-27T22:45:00+08:00",
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "sourceDatabases": [
+      "mantis_mssql_warehouse_management"
+    ],
+    "recordCounts": {
+      "warehouseDispatches": 11,
+      "warehouseDispatchItems": 42
+    }
+  },
+  "warehouseDispatches": [
+    {
+      "id": "33000001-0000-4000-8000-000000000001",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0001",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 6,
+      "remark": "仓库发货区集结发料 -> 金架生產-表II",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000903",
+        "code": "SF-2307",
+        "name": "金架生產-表II"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2307.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2307.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2307.clerk",
+      "receivedPackageCount": 6,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2307.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000002",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0002",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 4,
+      "remark": "仓库发货区集结发料 -> 金架生產-包裝",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2309.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2309.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2309.clerk",
+      "receivedPackageCount": 4,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2309.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000003",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0003",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 2,
+      "remark": "仓库发货区集结发料 -> 金架生產-表I",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2306.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2306.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2306.clerk",
+      "receivedPackageCount": 2,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2306.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000004",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0004",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 2,
+      "remark": "仓库发货区集结发料 -> 金架生產-配件",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2305.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2305.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2305.clerk",
+      "receivedPackageCount": 2,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2305.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000005",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260922-0005",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 4,
+      "remark": "仓库发货区集结发料 -> 啤架生產-裝配",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000008fd",
+        "code": "SF-2301",
+        "name": "啤架生產-裝配"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2301.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2301.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2301.clerk",
+      "receivedPackageCount": 4,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2301.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000006",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0006",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 2,
+      "remark": "仓库发货区集结发料 -> 金架生產-包裝",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityStatus": "IN_TRANSIT",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        }
+      ]
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000007",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0007",
+      "dispatchMode": "INTEGRATED",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.dispatch.zhao",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 2,
+      "remark": "仓库发货区集结发料 -> 金架生產-包裝",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityStatus": "DISPATCHED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        }
+      ]
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000008",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w05",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0008",
+      "dispatchMode": "ZONE_DIRECT",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.picker.w05",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 4,
+      "remark": "仓库分区直发 -> 金架生產-表I",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2306.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2306.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "dispatchingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2306.clerk",
+      "receivedPackageCount": 4,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2306.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-000000000009",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0009",
+      "dispatchMode": "ZONE_DIRECT",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.picker.w02",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 8,
+      "remark": "仓库分区直发 -> 金架生產-配件",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2305.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2305.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "dispatchingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2305.clerk",
+      "receivedPackageCount": 8,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2305.supervisor"
+    },
+    {
+      "id": "33000001-0000-4000-8000-00000000000a",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w01",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260923-0010",
+      "dispatchMode": "ZONE_DIRECT",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.picker.w01",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 4,
+      "remark": "仓库分区直发 -> 金架生產-加色",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000904",
+        "code": "SF-2308",
+        "name": "金架生產-加色"
+      },
+      "activityStatus": "RECEIVED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2308.clerk",
+          "operation": "RECEIVE"
+        }
+      ],
+      "dispatchingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2308.clerk",
+      "receivedPackageCount": 4
+    },
+    {
+      "id": "33000001-0000-4000-8000-00000000000b",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "warehouseDispatchNumber": "WD-260922-0011",
+      "dispatchMode": "ZONE_DIRECT",
+      "dispatchedAt": "2026-09-23T15:20:00Z",
+      "dispatchedBy": "wh.picker.w02",
+      "handoverMode": "INTERNAL_DELIVERY",
+      "packageCount": 4,
+      "remark": "仓库分区直发 -> 金架生產-表I",
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityStatus": "VERIFIED",
+      "eventLogs": [
+        {
+          "operatedAt": "2026-09-23T15:15:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "CREATE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:20:00Z",
+          "operatedBy": "wh.dispatch.zhao",
+          "operation": "DISPATCH"
+        },
+        {
+          "operatedAt": "2026-09-23T15:40:00Z",
+          "operatedBy": "sf.2306.clerk",
+          "operation": "RECEIVE"
+        },
+        {
+          "operatedAt": "2026-09-23T15:55:00Z",
+          "operatedBy": "sf.2306.supervisor",
+          "operation": "VERIFY"
+        }
+      ],
+      "dispatchingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedAt": "2026-09-23T15:40:00Z",
+      "receivedBy": "sf.2306.clerk",
+      "receivedPackageCount": 4,
+      "verifiedAt": "2026-09-23T15:55:00Z",
+      "verifiedBy": "sf.2306.supervisor"
+    }
+  ],
+  "warehouseDispatchItems": [
+    {
+      "id": "33000002-0000-4000-8000-000000000065",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU836770",
+      "qualityGrade": "GOOD",
+      "quantity": 997.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002bfa2",
+        "stockNumber": "HN01945.1",
+        "stockCode": "鉸鏈-鈹銅-普通-螺-2.6/1.4/8.7/9.7-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f973",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0079",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 997.0,
+      "verifiedQuantity": 997.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000066",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU836771",
+      "qualityGrade": "GOOD",
+      "quantity": 241.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002bfa2",
+        "stockNumber": "HN01945.1",
+        "stockCode": "鉸鏈-鈹銅-普通-螺-2.6/1.4/8.7/9.7-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f974",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0079",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 241.0,
+      "verifiedQuantity": 241.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000067",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU836770",
+      "qualityGrade": "GOOD",
+      "quantity": 780.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002bfa3",
+        "stockNumber": "HN01945.2",
+        "stockCode": "鉸鏈-鈹銅-普通-螺-2.6/1.4/8.7/9.7-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f975",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b007a",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 780.0,
+      "verifiedQuantity": 780.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000068",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU836771",
+      "qualityGrade": "GOOD",
+      "quantity": 458.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002bfa3",
+        "stockNumber": "HN01945.2",
+        "stockCode": "鉸鏈-鈹銅-普通-螺-2.6/1.4/8.7/9.7-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f976",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b007a",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 458.0,
+      "verifiedQuantity": 458.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000069",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 5,
+      "lotNumber": "PU839311",
+      "qualityGrade": "GOOD",
+      "quantity": 31.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002c850",
+        "stockNumber": "TR06221.2",
+        "stockCode": "角花-鈹銅-不規則形-8/21/7.5-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f971",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b007b",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 31.0,
+      "verifiedQuantity": 31.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000006a",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 6,
+      "lotNumber": "PU839953",
+      "qualityGrade": "GOOD",
+      "quantity": 31.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002c850",
+        "stockNumber": "TR06221.2",
+        "stockCode": "角花-鈹銅-不規則形-8/21/7.5-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac1",
+        "batchNumber": "HH26-2382",
+        "modelNumber": "GH21651",
+        "modelId": "cee814f2-a995-4b98-b00f-8627f870d5d8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f972",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b007b",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 31.0,
+      "verifiedQuantity": 31.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000000c9",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU838006",
+      "qualityGrade": "GOOD",
+      "quantity": 300.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002c275",
+        "stockNumber": "WA00203",
+        "stockCode": "介子-尼龍-扁-3/1.4/0.4",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac0",
+        "batchNumber": "AA26-1530",
+        "modelNumber": "GJ19988",
+        "modelId": "d5b0a0e7-bfca-4661-be5b-d31239163740"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000002",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f967",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0075",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 300.0,
+      "verifiedQuantity": 300.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000000ca",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU838719",
+      "qualityGrade": "GOOD",
+      "quantity": 200.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002c274",
+        "stockNumber": "WA00202",
+        "stockCode": "介子-尼龍-T-3/1.5/2/0.5",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac0",
+        "batchNumber": "AA26-1530",
+        "modelNumber": "GJ19988",
+        "modelId": "d5b0a0e7-bfca-4661-be5b-d31239163740"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000002",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f966",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0076",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 200.0,
+      "verifiedQuantity": 200.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000000cb",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU837425",
+      "qualityGrade": "GOOD",
+      "quantity": 12.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001fe34",
+        "stockNumber": "TR05357",
+        "stockCode": "角花-白銅18鎳-圓形-2.5/2.5/0.55",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac0",
+        "batchNumber": "AA26-1530",
+        "modelNumber": "GJ19988",
+        "modelId": "d5b0a0e7-bfca-4661-be5b-d31239163740"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000002",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f968",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0077",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 12.0,
+      "verifiedQuantity": 12.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000000cc",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU837247",
+      "qualityGrade": "GOOD",
+      "quantity": 80.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000000194e",
+        "stockNumber": "SW00891",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-1.8/0.7/1.4/3.3-一字-平頭-全牙-車-加膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bac0",
+        "batchNumber": "AA26-1530",
+        "modelNumber": "GJ19988",
+        "modelId": "d5b0a0e7-bfca-4661-be5b-d31239163740"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000002",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f969",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0078",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 80.0,
+      "verifiedQuantity": 80.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000012d",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU840978",
+      "qualityGrade": "GOOD",
+      "quantity": 7.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000021a32",
+        "stockNumber": "EP06720.1",
+        "stockCode": "裝頭-白銅18鎳-11.2/3.4-出鉸-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003babf",
+        "batchNumber": "HH26-2381",
+        "modelNumber": "GH21650",
+        "modelId": "0e9b765d-cd8c-49e3-9b21-c771022b8806"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000003",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f962",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0073",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 7.0,
+      "verifiedQuantity": 7.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000012e",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU840978",
+      "qualityGrade": "GOOD",
+      "quantity": 40.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000021a33",
+        "stockNumber": "EP06720.2",
+        "stockCode": "裝頭-白銅18鎳-11.2/3.4-出鉸-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003babf",
+        "batchNumber": "HH26-2381",
+        "modelNumber": "GH21650",
+        "modelId": "0e9b765d-cd8c-49e3-9b21-c771022b8806"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000003",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f963",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0074",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 40.0,
+      "verifiedQuantity": 40.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000191",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU839572",
+      "qualityGrade": "GOOD",
+      "quantity": 104.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002698f",
+        "stockNumber": "EP07196.1",
+        "stockCode": "裝頭-白銅18鎳-7.5/2.9-普通-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baad",
+        "batchNumber": "HH26-2376",
+        "modelNumber": "GH21649",
+        "modelId": "6adf3977-d819-4ff6-aafa-14f44a7dd2d9"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000004",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8df",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0002",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 104.0,
+      "verifiedQuantity": 104.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000192",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU839572",
+      "qualityGrade": "GOOD",
+      "quantity": 103.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000026990",
+        "stockNumber": "EP07196.2",
+        "stockCode": "裝頭-白銅18鎳-7.5/2.9-普通-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baad",
+        "batchNumber": "HH26-2376",
+        "modelNumber": "GH21649",
+        "modelId": "6adf3977-d819-4ff6-aafa-14f44a7dd2d9"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000004",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8e0",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0003",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 103.0,
+      "verifiedQuantity": 103.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000001f5",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU840441",
+      "qualityGrade": "GOOD",
+      "quantity": 842.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001795",
+        "stockNumber": "SW00450",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-2/0.7/1.4/3.8-一字-平頭-2.0MM牙-車-1.8MM套膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba97",
+        "batchNumber": "AA26-1516",
+        "modelNumber": "GJ19967",
+        "modelId": "6a84f429-322a-42d0-8646-6906c3fe12fc"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000005",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f84c",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affb0",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 842.0,
+      "verifiedQuantity": 842.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000001f6",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU840441",
+      "qualityGrade": "GOOD",
+      "quantity": 842.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001795",
+        "stockNumber": "SW00450",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-2/0.7/1.4/3.8-一字-平頭-2.0MM牙-車-1.8MM套膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba97",
+        "batchNumber": "AA26-1516",
+        "modelNumber": "GJ19967",
+        "modelId": "6a84f429-322a-42d0-8646-6906c3fe12fc"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000005",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f84d",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affb1",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 842.0,
+      "verifiedQuantity": 842.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000001f7",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU840441",
+      "qualityGrade": "GOOD",
+      "quantity": 842.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001795",
+        "stockNumber": "SW00450",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-2/0.7/1.4/3.8-一字-平頭-2.0MM牙-車-1.8MM套膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba97",
+        "batchNumber": "AA26-1516",
+        "modelNumber": "GJ19967",
+        "modelId": "6a84f429-322a-42d0-8646-6906c3fe12fc"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000005",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f84e",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affb2",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 842.0,
+      "verifiedQuantity": 842.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000001f8",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU840441",
+      "qualityGrade": "GOOD",
+      "quantity": 780.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001795",
+        "stockNumber": "SW00450",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-2/0.7/1.4/3.8-一字-平頭-2.0MM牙-車-1.8MM套膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba97",
+        "batchNumber": "AA26-1516",
+        "modelNumber": "GJ19967",
+        "modelId": "6a84f429-322a-42d0-8646-6906c3fe12fc"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000005",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f84f",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affb3",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 780.0,
+      "verifiedQuantity": 780.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000259",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU780486",
+      "qualityGrade": "GOOD",
+      "quantity": 152.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002b9d4",
+        "stockNumber": "NP02254.1",
+        "stockCode": "鼻托-GTP-PL143-螺-13-硬膠-紅金-透明-CHLOE.紅金-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bab4",
+        "batchNumber": "AA26-1526",
+        "modelNumber": "GJ19966",
+        "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000006",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8f1",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0015",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      }
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000025a",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU780486",
+      "qualityGrade": "GOOD",
+      "quantity": 152.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002b9d5",
+        "stockNumber": "NP02254.2",
+        "stockCode": "鼻托-GTP-PL143-螺-13-硬膠-紅金-透明-CHLOE.紅金-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bab4",
+        "batchNumber": "AA26-1526",
+        "modelNumber": "GJ19966",
+        "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000006",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8f2",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0016",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      }
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000002bd",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU814039",
+      "qualityGrade": "GOOD",
+      "quantity": 119.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000024324",
+        "stockNumber": "TR05661.1",
+        "stockCode": "角花-鈹銅-不規則形-6.1/10.9/3.8-光紅金-無鎳電鍍-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bab4",
+        "batchNumber": "AA26-1526",
+        "modelNumber": "GJ19966",
+        "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000007",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8f3",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0017",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      }
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000002be",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.dispatch.zhao",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU826441",
+      "qualityGrade": "GOOD",
+      "quantity": 34.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000024324",
+        "stockNumber": "TR05661.1",
+        "stockCode": "角花-鈹銅-不規則形-6.1/10.9/3.8-光紅金-無鎳電鍍-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003bab4",
+        "batchNumber": "AA26-1526",
+        "modelNumber": "GJ19966",
+        "modelId": "97681404-7329-4fdb-b086-c31cb30bb87c"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000007",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8f4",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0017",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      }
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000321",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w05",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU840440",
+      "qualityGrade": "GOOD",
+      "quantity": 32.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001681",
+        "stockNumber": "SW00174",
+        "stockCode": "螺絲-不鏽鋼316L-獨立-2/0.7/1.4/2.8-一字-平頭-1.5MM牙-車-1.3MM套膠",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baac",
+        "batchNumber": "HH26-2375",
+        "modelNumber": "GH21636",
+        "modelId": "a7bd3d41-fba3-42db-818b-8f36acc6aa0b"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000008",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8de",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001afffe",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 32.0,
+      "verifiedQuantity": 32.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000322",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w05",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU824056",
+      "qualityGrade": "GOOD",
+      "quantity": 32.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000001ebd",
+        "stockNumber": "RL00038",
+        "stockCode": "夾口-白銅18鎳-4.5/2.5/1.5/1.4/1.9-半牙-通孔",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baac",
+        "batchNumber": "HH26-2375",
+        "modelNumber": "GH21636",
+        "modelId": "a7bd3d41-fba3-42db-818b-8f36acc6aa0b"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000008",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8dd",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affff",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 32.0,
+      "verifiedQuantity": 32.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000323",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w05",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU839931",
+      "qualityGrade": "GOOD",
+      "quantity": 16.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000003123",
+        "stockNumber": "PA00011.1",
+        "stockCode": "煙斗-白銅18鎳-0.9-U形-白銅18鎳-螺-3.2/2.64/3.1-左",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baac",
+        "batchNumber": "HH26-2375",
+        "modelNumber": "GH21636",
+        "modelId": "a7bd3d41-fba3-42db-818b-8f36acc6aa0b"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000008",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8db",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0000",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 16.0,
+      "verifiedQuantity": 16.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000324",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w05",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU839931",
+      "qualityGrade": "GOOD",
+      "quantity": 16.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000003124",
+        "stockNumber": "PA00011.2",
+        "stockCode": "煙斗-白銅18鎳-0.9-U形-白銅18鎳-螺-3.2/2.64/3.1-右",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baac",
+        "batchNumber": "HH26-2375",
+        "modelNumber": "GH21636",
+        "modelId": "a7bd3d41-fba3-42db-818b-8f36acc6aa0b"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000008",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8dc",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001b0001",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivedQuantity": 16.0,
+      "verifiedQuantity": 16.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000385",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU841715",
+      "qualityGrade": "GOOD",
+      "quantity": 1.02,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-0000000000aa",
+        "stockNumber": "MW00073",
+        "stockCode": "金屬線-白銅18鎳-4.8-全軟(HV:130-155)",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8bf",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affca",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 1.02,
+      "verifiedQuantity": 1.02
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000386",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU826929",
+      "qualityGrade": "GOOD",
+      "quantity": 0.47,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-0000000000b1",
+        "stockNumber": "MW00080",
+        "stockCode": "金屬線-蒙納-2.3-1/2硬(HV:190-215)",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8c0",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affcb",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.47,
+      "verifiedQuantity": 0.47
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000387",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU831615",
+      "qualityGrade": "GOOD",
+      "quantity": 0.38,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001e8fe",
+        "stockNumber": "MW00292",
+        "stockCode": "金屬線-蒙納-3.2-1/2硬(HV:190-215)",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8c1",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affcc",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.38,
+      "verifiedQuantity": 0.38
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000388",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU840021",
+      "qualityGrade": "GOOD",
+      "quantity": 1.95,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001ebfe",
+        "stockNumber": "MW00297",
+        "stockCode": "金屬線-白銅18鎳-6-000硬-HV:130-155",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8bd",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affcd",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 1.95,
+      "verifiedQuantity": 1.95
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000389",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 5,
+      "lotNumber": "PU840021",
+      "qualityGrade": "GOOD",
+      "quantity": 1.3,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001ebfe",
+        "stockNumber": "MW00297",
+        "stockCode": "金屬線-白銅18鎳-6-000硬-HV:130-155",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8c3",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affce",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 1.3,
+      "verifiedQuantity": 1.3
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000038a",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 6,
+      "lotNumber": "PU834772",
+      "qualityGrade": "GOOD",
+      "quantity": 4.74,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000020fad",
+        "stockNumber": "MW00317",
+        "stockCode": "金屬線-磷銅-4.8-250硬-HV160-190",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8c2",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affcf",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "returnableOverDispatchQuantity": 0.5,
+      "overDispatchNature": "WORKSHOP_OVERSIZED_CUTTING",
+      "receivedQuantity": 4.74,
+      "verifiedQuantity": 4.74
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000038b",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 7,
+      "lotNumber": "PU826945",
+      "qualityGrade": "GOOD",
+      "quantity": 0.28,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002106f",
+        "stockNumber": "MW00319",
+        "stockCode": "金屬線-蒙納-3-250硬",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8be",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affd0",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.28,
+      "verifiedQuantity": 0.28
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000038c",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 8,
+      "lotNumber": "PU826945",
+      "qualityGrade": "GOOD",
+      "quantity": 0.19,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000002106f",
+        "stockNumber": "MW00319",
+        "stockCode": "金屬線-蒙納-3-250硬",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003baa3",
+        "batchNumber": "MH26-1086",
+        "modelNumber": "GMC10236",
+        "modelId": "63eda345-eccd-470a-9346-dff04823d9e8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8c4",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001affd1",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.19,
+      "verifiedQuantity": 0.19
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000003e9",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w01",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU841360",
+      "qualityGrade": "GOOD",
+      "quantity": 2.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-0000000235be",
+        "stockNumber": "RM00064",
+        "stockCode": "除污劑-清潔劑-Y-17",
+        "unitOfMeasurement": "PC"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba8f",
+        "batchNumber": "FL-262209",
+        "modelNumber": "GH21635",
+        "modelId": "a472839b-87c4-49a0-a135-ab70151ebe6a"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000a",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8a7",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001aff26",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "receivedQuantity": 2.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000003ea",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w01",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU839413",
+      "qualityGrade": "GOOD",
+      "quantity": 30.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000029e26",
+        "stockNumber": "CT00332",
+        "stockCode": "塗料-金-F-303-天拿水-一般-光",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba8f",
+        "batchNumber": "FL-262209",
+        "modelNumber": "GH21635",
+        "modelId": "a472839b-87c4-49a0-a135-ab70151ebe6a"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000a",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8a9",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001aff27",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "receivedQuantity": 30.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000003eb",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w01",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU839412",
+      "qualityGrade": "GOOD",
+      "quantity": 45.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000029e25",
+        "stockNumber": "CT00331",
+        "stockCode": "塗料-金-F-305-叻架-一般-光",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba8f",
+        "batchNumber": "FL-262209",
+        "modelNumber": "GH21635",
+        "modelId": "a472839b-87c4-49a0-a135-ab70151ebe6a"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000a",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8a8",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001aff28",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "receivedQuantity": 45.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-0000000003ec",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w01",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU839414",
+      "qualityGrade": "GOOD",
+      "quantity": 15.0,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-000000029e27",
+        "stockNumber": "CT00333",
+        "stockCode": "塗料-金-980-309-叻架-一般-光",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba8f",
+        "batchNumber": "FL-262209",
+        "modelNumber": "GH21635",
+        "modelId": "a472839b-87c4-49a0-a135-ab70151ebe6a"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000a",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f8aa",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001aff29",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "receivedQuantity": 15.0
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000044d",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 1,
+      "lotNumber": "PU842150",
+      "qualityGrade": "GOOD",
+      "quantity": 0.17,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001d519",
+        "stockNumber": "RW00153",
+        "stockCode": "圈線-不銹鋼-SQ22012D(2.2X1.2)-1.2/2.2-橢圓-普通架",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba82",
+        "batchNumber": "MW26-0531",
+        "modelNumber": "GH21634",
+        "modelId": "1bfbda94-3e7e-4150-825b-5471961f58c8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000b",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f7b1",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001afee3",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.17,
+      "verifiedQuantity": 0.17
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000044e",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 2,
+      "lotNumber": "PU842150",
+      "qualityGrade": "GOOD",
+      "quantity": 1.02,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001d519",
+        "stockNumber": "RW00153",
+        "stockCode": "圈線-不銹鋼-SQ22012D(2.2X1.2)-1.2/2.2-橢圓-普通架",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba82",
+        "batchNumber": "MW26-0531",
+        "modelNumber": "GH21634",
+        "modelId": "1bfbda94-3e7e-4150-825b-5471961f58c8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000b",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f7b2",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001afee4",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 1.02,
+      "verifiedQuantity": 1.02
+    },
+    {
+      "id": "33000002-0000-4000-8000-00000000044f",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 3,
+      "lotNumber": "PU837238",
+      "qualityGrade": "GOOD",
+      "quantity": 0.84,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001d519",
+        "stockNumber": "RW00153",
+        "stockCode": "圈線-不銹鋼-SQ22012D(2.2X1.2)-1.2/2.2-橢圓-普通架",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba82",
+        "batchNumber": "MW26-0531",
+        "modelNumber": "GH21634",
+        "modelId": "1bfbda94-3e7e-4150-825b-5471961f58c8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000b",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f7b3",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001afee5",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.84,
+      "verifiedQuantity": 0.84
+    },
+    {
+      "id": "33000002-0000-4000-8000-000000000450",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "wh.picker.w02",
+      "createdAt": "2026-09-23T15:15:00Z",
+      "lineNumber": 4,
+      "lotNumber": "PU842150",
+      "qualityGrade": "GOOD",
+      "quantity": 0.27,
+      "materialItem": {
+        "id": "10000004-0000-4000-8000-00000001d519",
+        "stockNumber": "RW00153",
+        "stockCode": "圈線-不銹鋼-SQ22012D(2.2X1.2)-1.2/2.2-橢圓-普通架",
+        "unitOfMeasurement": "KG"
+      },
+      "productionBatch": {
+        "id": "20000004-0000-4000-8000-00000003ba82",
+        "batchNumber": "MW26-0531",
+        "modelNumber": "GH21634",
+        "modelId": "1bfbda94-3e7e-4150-825b-5471961f58c8"
+      },
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000b",
+      "sourceWarehousePickJobItemId": "32000002-0000-4000-8000-00000013f7b4",
+      "productionMaterialRequisitionItemId": "31000002-0000-4000-8000-0000001afee5",
+      "sourceWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "receivedQuantity": 0.27,
+      "verifiedQuantity": 0.27
+    }
+  ]
+}

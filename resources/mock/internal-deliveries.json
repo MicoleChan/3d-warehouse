@@ -1,0 +1,871 @@
+{
+  "$metadata": {
+    "description": "Stage 5 厂内配送活动：10份 InternalDelivery 与显式外键交接记录（覆盖点对点、单点收集多点配送、多点收集统一配送三种工作方式）",
+    "generatedAt": "2026-11-27T22:45:00+08:00",
+    "tenantId": "00000000-0000-4000-8000-000000000001",
+    "sourceDatabases": [
+      "mantis_mssql_warehouse_management",
+      "mantis_mssql-logistics"
+    ],
+    "recordCounts": {
+      "internalDeliveries": 13,
+      "internalDeliveryHandovers": 22
+    }
+  },
+  "internalDeliveries": [
+    {
+      "id": "34000001-0000-4000-8000-000000000001",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0001",
+      "deliveryMode": "SINGLE_PICKUP_MULTI_DELIVERY",
+      "carrierName": "陈伟（电瓶物流车）",
+      "vehicleNumber": "EV-02",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000002",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0002",
+      "deliveryMode": "SINGLE_PICKUP_MULTI_DELIVERY",
+      "carrierName": "刘洋（电瓶物流车）",
+      "vehicleNumber": "EV-03",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000003",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0003",
+      "deliveryMode": "MULTI_PICKUP_UNIFIED_DELIVERY",
+      "carrierName": "张强",
+      "vehicleNumber": "CART-01",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000004",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0004",
+      "deliveryMode": "SINGLE_PICKUP_MULTI_DELIVERY",
+      "carrierName": "陈伟（电瓶物流车）",
+      "vehicleNumber": "EV-02",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000005",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0005",
+      "deliveryMode": "POINT_TO_POINT",
+      "carrierName": "李明",
+      "vehicleNumber": "CART-03",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000006",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0006",
+      "deliveryMode": "POINT_TO_POINT",
+      "carrierName": "周军",
+      "vehicleNumber": "FL-01",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000007",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260922-0007",
+      "deliveryMode": "POINT_TO_POINT",
+      "carrierName": "赵敏（手推料车）",
+      "vehicleNumber": "CART-02",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000008",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0008",
+      "deliveryMode": "MULTI_PICKUP_UNIFIED_DELIVERY",
+      "carrierName": "王刚（巡游班车）",
+      "vehicleNumber": "EV-05",
+      "deliveryStatus": "IN_PROGRESS",
+      "startedAt": "2026-09-23T15:22:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-000000000009",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0009",
+      "deliveryMode": "MULTI_PICKUP_UNIFIED_DELIVERY",
+      "carrierName": "王刚（巡游班车）",
+      "vehicleNumber": "EV-05",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T15:22:00Z",
+      "completedAt": "2026-09-23T15:45:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-00000000000a",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "internalDeliveryNumber": "IDV-260923-0010",
+      "deliveryMode": "MULTI_PICKUP_UNIFIED_DELIVERY",
+      "carrierName": "王刚（巡游班车）",
+      "vehicleNumber": "EV-05",
+      "deliveryStatus": "PLANNED"
+    },
+    {
+      "id": "34000001-0000-4000-8000-00000000000b",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T14:25:00Z",
+      "internalDeliveryNumber": "IDV-260923-0011",
+      "deliveryMode": "MULTI_PICKUP_UNIFIED_DELIVERY",
+      "carrierName": "潜伏顶升AMR 1号",
+      "vehicleNumber": "AGV-01",
+      "deliveryStatus": "COMPLETED",
+      "startedAt": "2026-09-23T14:30:00Z",
+      "completedAt": "2026-09-23T14:52:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-00000000000c",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:24:00Z",
+      "internalDeliveryNumber": "IDV-260923-0012",
+      "deliveryMode": "POINT_TO_POINT",
+      "carrierName": "料箱搬运机器人 2号",
+      "vehicleNumber": "AMR-02",
+      "deliveryStatus": "IN_PROGRESS",
+      "startedAt": "2026-09-23T15:26:00Z"
+    },
+    {
+      "id": "34000001-0000-4000-8000-00000000000d",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:35:00Z",
+      "internalDeliveryNumber": "IDV-260923-0013",
+      "deliveryMode": "POINT_TO_POINT",
+      "carrierName": "重载跨层AGV 3号",
+      "vehicleNumber": "AGV-03",
+      "deliveryStatus": "PLANNED"
+    }
+  ],
+  "internalDeliveryHandovers": [
+    {
+      "id": "34000002-0000-4000-8000-000000000065",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000903",
+        "code": "SF-2307",
+        "name": "金架生產-表II"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0001",
+      "packageCount": 6,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000001",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000001",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2307.clerk",
+      "handedOverPackageCount": 6
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000066",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 1,
+      "deliverySequence": 2,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0002",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000001",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000002",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2309.clerk",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000000c9",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0003",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000002",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000003",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2306.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000000ca",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 1,
+      "deliverySequence": 2,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0004",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000002",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000004",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2305.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-00000000012d",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "WAREHOUSE_PICK_JOB",
+      "activityNumber": "PKJ-260923-0001",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000003",
+      "warehousePickJobId": "32000001-0000-4000-8000-000000000001",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.1.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-00000000012e",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 2,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "WAREHOUSE_PICK_JOB",
+      "activityNumber": "PKJ-260923-0005",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000003",
+      "warehousePickJobId": "32000001-0000-4000-8000-000000000005",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.1.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000191",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000002c9",
+        "code": "GATE-IN",
+        "name": "工厂大门 · 物流收货级"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "INBOUND_DISPATCH",
+      "activityNumber": "IND-260923-0001",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000004",
+      "inboundDispatchId": "41000001-0000-4000-8000-000000000001",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.1.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000192",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 1,
+      "deliverySequence": 2,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000002c9",
+        "code": "GATE-IN",
+        "name": "工厂大门 · 物流收货级"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityType": "INBOUND_DISPATCH",
+      "activityNumber": "IND-260923-0002",
+      "packageCount": 1,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000004",
+      "inboundDispatchId": "41000001-0000-4000-8000-000000000002",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2306.clerk",
+      "handedOverPackageCount": 1
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000001f5",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0008",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000005",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000008",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2306.clerk",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000259",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0009",
+      "packageCount": 8,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000006",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000009",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2305.clerk",
+      "handedOverPackageCount": 8
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000002bd",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260922-0011",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000007",
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000b",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000002",
+        "code": "W02",
+        "fullPath": "2號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2306.clerk",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000321",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000904",
+        "code": "SF-2308",
+        "name": "金架生產-加色"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0010",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000008",
+      "warehouseDispatchId": "33000001-0000-4000-8000-00000000000a",
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000001",
+        "code": "W01",
+        "fullPath": "1號"
+      },
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2308.clerk",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000322",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 2,
+      "deliverySequence": 2,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000008fd",
+        "code": "SF-2301",
+        "name": "啤架生產-裝配"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260922-0005",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000008",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000005",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.2301.clerk",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000323",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 3,
+      "pickupSequence": 3,
+      "deliverySequence": 3,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0006",
+      "packageCount": 2,
+      "handoverStatus": "PICKED_UP",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000008",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000006",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao"
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000385",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000002ca",
+        "code": "GATE-OUT",
+        "name": "工厂大门 · 物流发货级"
+      },
+      "activityType": "SHOP_FLOOR_DISPATCH",
+      "activityNumber": "SFD-260922-0001",
+      "packageCount": 2,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000009",
+      "shopFloorDispatchId": "43000001-0000-4000-8000-000000000001",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.714.clerk",
+      "handedOverPackageCount": 2
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000386",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 2,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000902",
+        "code": "SF-2306",
+        "name": "金架生產-表I"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-0000000002ca",
+        "code": "GATE-OUT",
+        "name": "工厂大门 · 物流发货级"
+      },
+      "activityType": "SHOP_FLOOR_DISPATCH",
+      "activityNumber": "SFD-260923-0002",
+      "packageCount": 3,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-000000000009",
+      "shopFloorDispatchId": "43000001-0000-4000-8000-000000000002",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.714.clerk",
+      "handedOverPackageCount": 3
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000003e9",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000901",
+        "code": "SF-2305",
+        "name": "金架生產-配件"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "MATERIAL_RETURN",
+      "activityNumber": "MRN-260923-0001",
+      "packageCount": 1,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000a",
+      "materialReturnId": "42000001-0000-4000-8000-000000000001",
+      "pickedUpAt": "2026-09-23T15:23:00Z",
+      "pickedUpConfirmedBy": "wh.dispatch.zhao",
+      "handedOverAt": "2026-09-23T15:40:00Z",
+      "handedOverConfirmedBy": "sf.1.clerk",
+      "handedOverPackageCount": 1
+    },
+    {
+      "id": "34000002-0000-4000-8000-0000000003ea",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:10:00Z",
+      "sequence": 2,
+      "pickupSequence": 2,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000903",
+        "code": "SF-2307",
+        "name": "金架生產-表II"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "MATERIAL_RETURN",
+      "activityNumber": "MRN-260923-0002",
+      "packageCount": 1,
+      "handoverStatus": "PENDING_PICKUP",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000a",
+      "materialReturnId": "42000001-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000401",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T14:25:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "WAREHOUSE_PICK_JOB",
+      "activityNumber": "PKJ-260923-0002",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000b",
+      "warehousePickJobId": "32000001-0000-4000-8000-000000000002",
+      "pickedUpAt": "2026-09-23T14:32:00Z",
+      "pickedUpConfirmedBy": "agv.wcs",
+      "handedOverAt": "2026-09-23T14:42:00Z",
+      "handedOverConfirmedBy": "wh.dispatch.zhao",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000402",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T14:25:00Z",
+      "sequence": 2,
+      "pickupSequence": 2,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "WAREHOUSE_PICK_JOB",
+      "activityNumber": "PKJ-260923-0003",
+      "packageCount": 4,
+      "handoverStatus": "HANDED_OVER",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000b",
+      "warehousePickJobId": "32000001-0000-4000-8000-000000000003",
+      "pickedUpAt": "2026-09-23T14:38:00Z",
+      "pickedUpConfirmedBy": "agv.wcs",
+      "handedOverAt": "2026-09-23T14:52:00Z",
+      "handedOverConfirmedBy": "wh.dispatch.zhao",
+      "handedOverPackageCount": 4
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000403",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:24:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000905",
+        "code": "SF-2309",
+        "name": "金架生產-包裝"
+      },
+      "activityType": "WAREHOUSE_DISPATCH",
+      "activityNumber": "WD-260923-0007",
+      "packageCount": 2,
+      "handoverStatus": "PICKED_UP",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000c",
+      "warehouseDispatchId": "33000001-0000-4000-8000-000000000007",
+      "pickedUpAt": "2026-09-23T15:28:00Z",
+      "pickedUpConfirmedBy": "agv.wcs"
+    },
+    {
+      "id": "34000002-0000-4000-8000-000000000404",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "createdBy": "logistics.dispatcher",
+      "createdAt": "2026-09-23T15:35:00Z",
+      "sequence": 1,
+      "pickupSequence": 1,
+      "deliverySequence": 1,
+      "sendingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "sendingWarehouse": {
+        "id": "10000002-0000-4000-8000-000000000005",
+        "code": "W05",
+        "fullPath": "5號"
+      },
+      "receivingStorageLocation": {
+        "id": "10000001-0000-4000-8000-000000000001",
+        "code": "WH-MAIN",
+        "name": "生产物料总仓"
+      },
+      "activityType": "WAREHOUSE_PICK_JOB",
+      "activityNumber": "PKJ-260923-0009",
+      "packageCount": 4,
+      "handoverStatus": "PENDING_PICKUP",
+      "internalDeliveryId": "34000001-0000-4000-8000-00000000000d",
+      "warehousePickJobId": "32000001-0000-4000-8000-000000000009"
+    }
+  ]
+}
