@@ -1,13 +1,10 @@
 'use client';
 
-import '@fontsource-variable/sofia-sans';
-import '@fontsource-variable/sofia-sans-condensed';
-import '@fontsource-variable/martian-mono';
 import './warehouse3d.css';
 
 import type { ReactElement } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BinDetailDrawer, Badge } from './components/BinDetailDrawer';
+import { Badge, LevelDetailDrawer } from './components/LevelDetailDrawer';
 import { DispatchesTableView } from './components/DispatchesTableView';
 import { HudOverlay } from './components/HudOverlay';
 import { InventoryTableView } from './components/InventoryTableView';
@@ -17,7 +14,7 @@ import { SearchPalette } from './components/SearchPalette';
 import { TopBar } from './components/TopBar';
 import { warehouseDataset } from './domain/dataset';
 import { WAREHOUSE_3D_FEATURE_FLAGS } from './domain/featureFlags';
-import { formatQuantity, getBinStock, planPickRoute, STOCK_STATUS_LABEL } from './domain/warehouseAnalytics';
+import { formatQuantity, getLevelStock, planPickRoute, STOCK_STATUS_LABEL } from './domain/warehouseAnalytics';
 import { getWarehouseLayout } from './domain/warehouseLayout';
 import { activeWarehouseCode, useWarehouseState, useWarehouseStoreInstance, WarehouseStore, WarehouseStoreContext } from './domain/warehouseStore';
 import type { HoverInfo } from './scene/threeWorld';
@@ -29,7 +26,7 @@ export interface Warehouse3DConsoleProps {
 
 function HoverTooltip({ hover }: { hover: HoverInfo }): ReactElement {
   const space = warehouseDataset.spaceById.get(hover.spaceId);
-  const stock = getBinStock(hover.spaceId);
+  const stock = getLevelStock(hover.spaceId);
   const material = stock.balances[0] ? warehouseDataset.materialItemById.get(stock.balances[0].materialItemId) : undefined;
   return (
     <div className="wh-tip glass" style={{ left: hover.clientX + 16, top: hover.clientY + 16 }}>
@@ -42,7 +39,7 @@ function HoverTooltip({ hover }: { hover: HoverInfo }): ReactElement {
           <Badge tone={stock.status === 'reserved' ? 'violet' : stock.status === 'low' ? 'warn' : 'info'}>{STOCK_STATUS_LABEL[stock.status]}</Badge>
         </>
       ) : (
-        <span>Empty bin</span>
+        <span>{space?.spaceType === 'FLOOR_SPOT' ? 'Empty spot' : 'Empty level'}</span>
       )}
     </div>
   );
@@ -72,8 +69,8 @@ function ConsoleShell({ className }: Warehouse3DConsoleProps): ReactElement {
     return view && view.warehouseCode === warehouseCode ? planPickRoute(getWarehouseLayout(warehouseCode), view) : null;
   }, [warehouseCode, activePickJobId]);
 
-  const drawerKind: 'bin' | 'pick' | null =
-    viewMode !== 'scene' || !warehouseCode ? null : selectedSpaceId ? 'bin' : activeTool === 'route' ? 'pick' : null;
+  const drawerKind: 'level' | 'pick' | null =
+    viewMode !== 'scene' || !warehouseCode ? null : selectedSpaceId ? 'level' : activeTool === 'route' ? 'pick' : null;
 
   // ---- Three.js lifecycle (StrictMode safe: the cleanup disposes the world completely) -------
   useEffect(() => {
@@ -83,7 +80,7 @@ function ConsoleShell({ className }: Warehouse3DConsoleProps): ReactElement {
     try {
       instance = new ThreeWorld(container, {
         onHover: setHover,
-        onSelectBin: (spaceId) => store.selectBin(spaceId),
+        onSelectLevel: (spaceId) => store.selectLevel(spaceId),
       });
     } catch (error) {
       setWebglError(error instanceof Error ? error.message : 'WebGL is not available');
@@ -103,7 +100,7 @@ function ConsoleShell({ className }: Warehouse3DConsoleProps): ReactElement {
     let instant = true;
     const apply = () => {
       const wide = (containerRef.current?.clientWidth ?? 0) > 1100;
-      world.setSafeArea(wide ? { l: 340, r: drawerKind ? 440 : 300, t: 84, b: 76 } : { l: 0, r: 0, t: 84, b: 0 }, instant);
+      world.setSafeArea(wide ? { l: 24, r: drawerKind ? 440 : 24, t: 76, b: 76 } : { l: 0, r: 0, t: 84, b: 0 }, instant);
     };
     apply();
     instant = false;
@@ -137,8 +134,9 @@ function ConsoleShell({ className }: Warehouse3DConsoleProps): ReactElement {
       } else if (event.key === 'Escape') {
         const state = store.getState();
         if (state.searchOpen) store.openSearch(false);
-        else if (state.selectedSpaceId) store.selectBin(null);
-        else if (state.activePickJobId) store.openPickJob(null);
+        else if (state.selectedSpaceId || state.activePickJobId || state.activeTool === 'route' || state.selectedDispatchId || state.selectedDeliveryId) {
+          store.closeDrawer();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -149,9 +147,9 @@ function ConsoleShell({ className }: Warehouse3DConsoleProps): ReactElement {
     <div ref={containerRef} className={`wh3d-root${drawerKind ? ' has-drawer' : ''}${viewMode !== 'scene' ? ' is-table-view' : ''}${className ? ` ${className}` : ''}`} data-scene={sceneTarget} data-testid="warehouse-3d-console">
       <TopBar />
       {viewMode === 'scene' && <HudOverlay warehouseCode={warehouseCode} hideLegend={drawerKind !== null} />}
-      {drawerKind === 'bin' && selectedSpaceId && <BinDetailDrawer spaceId={selectedSpaceId} />}
+      {drawerKind === 'level' && selectedSpaceId && <LevelDetailDrawer spaceId={selectedSpaceId} />}
       {drawerKind === 'pick' && warehouseCode && (
-        <PickJobDrawer warehouseCode={warehouseCode} activePickJobId={activePickJobId} routePlan={routePlan} routeStrategy={routeStrategy} onClose={() => store.setTool('inspect')} />
+        <PickJobDrawer warehouseCode={warehouseCode} activePickJobId={activePickJobId} routePlan={routePlan} routeStrategy={routeStrategy} onClose={() => store.closeDrawer()} />
       )}
       {viewMode === 'inventory' && <InventoryTableView warehouseCode={warehouseCode} />}
       {viewMode === 'pickJobs' && <PickJobsTableView warehouseCode={warehouseCode} />}

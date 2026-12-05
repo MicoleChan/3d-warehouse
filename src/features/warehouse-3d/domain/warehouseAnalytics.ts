@@ -1,6 +1,6 @@
 import { warehouseDataset } from './dataset';
 import type { DeliveryView, DispatchView, PickJobView } from './dataset';
-import type { BinSlot, NavGrid, WarehouseLayout } from './warehouseLayout';
+import type { NavGrid, RackLevel, WarehouseLayout } from './warehouseLayout';
 import type {
   InventoryLedgerBalance,
   PickItemStatus,
@@ -10,7 +10,6 @@ import type {
   WarehouseCode,
   WarehousePickJobItem,
 } from './types';
-import { WAREHOUSE_CODES } from './types';
 
 // ---------------------------------------------------------------------------------------------
 // Labels (English UI chrome; business data is displayed as-is)
@@ -41,12 +40,16 @@ export const STOCK_STATUS_LABEL: Record<StockStatus, string> = {
 export const STOCK_STATUS_COLOR: Record<StockStatus, string> = {
   empty: '#c3cde0',
   low: '#f59e0b',
-  healthy: '#5b9bf6',
+  healthy: '#c6ab82',
   reserved: '#8b6cf0',
 };
 export const humanize = (value: string) => value.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (char) => char.toUpperCase());
 export const formatQuantity = (value: number) =>
   Number.isInteger(value) ? value.toLocaleString('en-US') : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+export const pluralize = (count: number, singular: string, plural = `${singular}s`) =>
+  `${count} ${count === 1 ? singular : plural}`;
+export const formatRemark = (remark: string | null | undefined) =>
+  (remark ?? '').replace(/[（(]\s*(?:ZONE_DIRECT|INTEGRATED)\s*[）)]/gi, '').trim();
 export const formatDateTime = (iso: string | null | undefined) => {
   if (!iso) return '—';
   const date = new Date(iso);
@@ -55,9 +58,9 @@ export const formatDateTime = (iso: string | null | undefined) => {
 };
 
 // ---------------------------------------------------------------------------------------------
-// Bin stock / reservation / pick activity
+// Level stock / reservation / pick activity
 // ---------------------------------------------------------------------------------------------
-export interface BinStockInfo {
+export interface LevelStockInfo {
   spaceId: string;
   balances: InventoryLedgerBalance[];
   quantity: number;
@@ -96,9 +99,9 @@ const PICK_HEAT_BY_STATUS: Record<PickItemStatus, number> = {
   CANCELLED: 0,
 };
 
-const binStockCache = new Map<string, BinStockInfo>();
-export function getBinStock(spaceId: string): BinStockInfo {
-  const cached = binStockCache.get(spaceId);
+const levelStockCache = new Map<string, LevelStockInfo>();
+export function getLevelStock(spaceId: string): LevelStockInfo {
+  const cached = levelStockCache.get(spaceId);
   if (cached) return cached;
   const balances = warehouseDataset.balancesBySpaceId.get(spaceId) ?? [];
   const quantity = balances.reduce((sum, balance) => sum + balance.quantity, 0);
@@ -112,7 +115,7 @@ export function getBinStock(spaceId: string): BinStockInfo {
   }
   const pickItems = warehouseDataset.pickJobItemsBySpaceId.get(spaceId) ?? [];
   const pickHeat = pickItems.reduce((max, item) => Math.max(max, PICK_HEAT_BY_STATUS[item.pickItemStatus]), 0);
-  const info: BinStockInfo = {
+  const info: LevelStockInfo = {
     spaceId,
     balances,
     quantity,
@@ -123,124 +126,8 @@ export function getBinStock(spaceId: string): BinStockInfo {
     pickItems,
     pickHeat,
   };
-  binStockCache.set(spaceId, info);
+  levelStockCache.set(spaceId, info);
   return info;
-}
-
-// ---------------------------------------------------------------------------------------------
-// KPI rail
-// ---------------------------------------------------------------------------------------------
-export interface WarehouseKpis {
-  totalBins: number;
-  stockedBins: number;
-  utilization: number;
-  quantityByUnit: { unit: UnitOfMeasurement; onHand: number; reserved: number; available: number }[];
-  pickJobCount: number;
-  pickItemStatusCounts: Record<PickItemStatus, number>;
-  dispatchCounts: { INTEGRATED: number; ZONE_DIRECT: number };
-  deliveryCount: number;
-  lotCount: number;
-}
-
-export function computeKpis(layout: WarehouseLayout | null, warehouseCode: WarehouseCode | null): WarehouseKpis {
-  const codes: WarehouseCode[] = warehouseCode ? [warehouseCode] : [...WAREHOUSE_CODES];
-  const data = warehouseDataset;
-  const stockedSpaces = new Set<string>();
-  const unitTotals = new Map<UnitOfMeasurement, { onHand: number; reserved: number }>();
-  let lotCount = 0;
-  for (const balance of data.balances) {
-    const code = balance.warehouseSpaceId ? data.warehouseCodeBySpaceId.get(balance.warehouseSpaceId) : undefined;
-    if (!code || !codes.includes(code)) continue;
-    stockedSpaces.add(balance.warehouseSpaceId as string);
-    lotCount++;
-    const totals = unitTotals.get(balance.unitOfMeasurement) ?? { onHand: 0, reserved: 0 };
-    totals.onHand += balance.quantity;
-    totals.reserved += balance.reservedQuantity;
-    unitTotals.set(balance.unitOfMeasurement, totals);
-  }
-  const totalBins = layout
-    ? layout.bins.length
-    : data.warehouseSpaces.filter((space) => space.spaceType === 'SHELF_LEVEL' && codes.includes(data.warehouseCodeBySpaceId.get(space.id) as WarehouseCode)).length;
-  const pickItemStatusCounts: Record<PickItemStatus, number> = { PLANNED: 0, PICKED: 0, DISPATCH_RECEIVED: 0, DISPATCH_VERIFIED: 0, DISPATCHED: 0, CANCELLED: 0 };
-  let pickJobCount = 0;
-  for (const view of data.pickJobs) {
-    if (!codes.includes(view.warehouseCode)) continue;
-    pickJobCount++;
-    for (const item of view.items) pickItemStatusCounts[item.pickItemStatus]++;
-  }
-  const dispatchCounts = { INTEGRATED: 0, ZONE_DIRECT: 0 };
-  for (const view of data.dispatches) {
-    if (view.warehouseCode && !codes.includes(view.warehouseCode)) continue;
-    dispatchCounts[view.dispatch.dispatchMode]++;
-  }
-  const deliveryCount = data.deliveries.filter((view) => !warehouseCode || view.warehouseCodes.length === 0 || view.warehouseCodes.includes(warehouseCode)).length;
-  return {
-    totalBins,
-    stockedBins: stockedSpaces.size,
-    utilization: totalBins ? stockedSpaces.size / totalBins : 0,
-    quantityByUnit: [...unitTotals.entries()].map(([unit, totals]) => ({
-      unit,
-      onHand: totals.onHand,
-      reserved: totals.reserved,
-      available: Math.max(0, totals.onHand - totals.reserved),
-    })),
-    pickJobCount,
-    pickItemStatusCounts,
-    dispatchCounts,
-    deliveryCount,
-    lotCount,
-  };
-}
-
-export interface FeedEvent {
-  id: string;
-  time: string;
-  kind: 'pick' | 'dispatch' | 'delivery';
-  text: string;
-  warehouseCode: WarehouseCode | null;
-}
-/** Operational feed derived from real pick jobs, dispatches and internal deliveries. */
-export function buildEventFeed(warehouseCode: WarehouseCode | null, limit = 7): FeedEvent[] {
-  const events: FeedEvent[] = [];
-  for (const view of warehouseDataset.pickJobs) {
-    if (warehouseCode && view.warehouseCode !== warehouseCode) continue;
-    for (const item of view.items) {
-      if (item.pickedAt) {
-        events.push({
-          id: `pick-${item.id}`,
-          time: item.pickedAt,
-          kind: 'pick',
-          text: `${item.tagNumber} picked · ${formatQuantity(item.pickedQuantity)} ${item.materialItem.unitOfMeasurement} ${item.materialItem.stockNumber}`,
-          warehouseCode: view.warehouseCode,
-        });
-      }
-    }
-  }
-  for (const view of warehouseDataset.dispatches) {
-    if (warehouseCode && view.warehouseCode !== warehouseCode) continue;
-    for (const log of view.dispatch.eventLogs ?? []) {
-      events.push({
-        id: `dispatch-${view.dispatch.id}-${log.operation}-${log.operatedAt}`,
-        time: log.operatedAt,
-        kind: 'dispatch',
-        text: `${view.dispatch.warehouseDispatchNumber} ${humanize(log.operation).toLowerCase()} → ${view.dispatch.receivingStorageLocation.code}`,
-        warehouseCode: view.warehouseCode,
-      });
-    }
-  }
-  for (const view of warehouseDataset.deliveries) {
-    if (warehouseCode && view.warehouseCodes.length && !view.warehouseCodes.includes(warehouseCode)) continue;
-    if (view.delivery.completedAt) {
-      events.push({
-        id: `delivery-${view.delivery.id}`,
-        time: view.delivery.completedAt,
-        kind: 'delivery',
-        text: `${view.delivery.internalDeliveryNumber} completed · ${view.handovers.length} handovers`,
-        warehouseCode: view.warehouseCodes[0] ?? null,
-      });
-    }
-  }
-  return events.sort((a, b) => b.time.localeCompare(a.time)).slice(0, limit);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -250,10 +137,12 @@ export interface Point2 {
   x: number;
   z: number;
 }
-const SQRT2 = Math.SQRT2;
-const NEIGHBORS: [number, number, number][] = [
-  [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
-  [1, 1, SQRT2], [1, -1, SQRT2], [-1, 1, SQRT2], [-1, -1, SQRT2],
+/** Strictly orthogonal 4-neighbor walking keeps routes clean and parallel to rack aisles. */
+const ORTHO_NEIGHBORS: [number, number][] = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
 ];
 
 class MinHeap {
@@ -310,6 +199,14 @@ const cellCenter = (nav: NavGrid, index: number): Point2 => ({
   z: nav.minZ + (Math.floor(index / nav.cols) + 0.5) * nav.cell,
 });
 
+/** Gentle wall-hugging penalty so paths stay centred down the aisle rather than grazing racks. */
+function stepPenalty(nav: NavGrid, neighbor: number): number {
+  const clr = nav.clearance[neighbor];
+  if (clr <= 1) return nav.cell * 0.45;
+  if (clr === 2) return nav.cell * 0.15;
+  return 0;
+}
+
 /** Nearest walkable cell (breadth-first ring search) to a world point. */
 export function nearestWalkableCell(nav: NavGrid, point: Point2): number {
   const start = cellIndexOf(nav, point);
@@ -321,7 +218,7 @@ export function nearestWalkableCell(nav: NavGrid, point: Point2): number {
     for (const index of frontier) {
       const col = index % nav.cols;
       const row = Math.floor(index / nav.cols);
-      for (const [dc, dr] of NEIGHBORS) {
+      for (const [dc, dr] of ORTHO_NEIGHBORS) {
         const nc = col + dc;
         const nr = row + dr;
         if (nc < 0 || nr < 0 || nc >= nav.cols || nr >= nav.rows) continue;
@@ -337,8 +234,8 @@ export function nearestWalkableCell(nav: NavGrid, point: Point2): number {
   return start;
 }
 
-function dijkstraFrom(nav: NavGrid, source: number): Float32Array {
-  const dist = new Float32Array(nav.cols * nav.rows).fill(Infinity);
+function dijkstraFrom(nav: NavGrid, source: number): Float64Array {
+  const dist = new Float64Array(nav.cols * nav.rows).fill(Infinity);
   const heap = new MinHeap();
   dist[source] = 0;
   heap.push(0, source);
@@ -347,14 +244,13 @@ function dijkstraFrom(nav: NavGrid, source: number): Float32Array {
     if (cost > dist[value]) continue;
     const col = value % nav.cols;
     const row = Math.floor(value / nav.cols);
-    for (const [dc, dr, step] of NEIGHBORS) {
+    for (const [dc, dr] of ORTHO_NEIGHBORS) {
       const nc = col + dc;
       const nr = row + dr;
       if (nc < 0 || nr < 0 || nc >= nav.cols || nr >= nav.rows) continue;
       const neighbor = nr * nav.cols + nc;
       if (nav.blocked[neighbor]) continue;
-      if (dc !== 0 && dr !== 0 && (nav.blocked[row * nav.cols + nc] || nav.blocked[nr * nav.cols + col])) continue;
-      const next = cost + step * nav.cell;
+      const next = cost + nav.cell + stepPenalty(nav, neighbor);
       if (next < dist[neighbor]) {
         dist[neighbor] = next;
         heap.push(next, neighbor);
@@ -365,25 +261,31 @@ function dijkstraFrom(nav: NavGrid, source: number): Float32Array {
 }
 
 function aStarCells(nav: NavGrid, from: number, to: number): number[] | null {
+  if (from === to) return [from];
   const total = nav.cols * nav.rows;
-  const gScore = new Float32Array(total).fill(Infinity);
+  const gScore = new Float64Array(total).fill(Infinity);
+  const closed = new Uint8Array(total);
   const parent = new Int32Array(total).fill(-1);
+  const dirFrom = new Int8Array(total).fill(-1);
   const goalCol = to % nav.cols;
   const goalRow = Math.floor(to / nav.cols);
   const heuristic = (index: number) => {
     const dx = Math.abs((index % nav.cols) - goalCol);
     const dz = Math.abs(Math.floor(index / nav.cols) - goalRow);
-    return (Math.max(dx, dz) + (SQRT2 - 1) * Math.min(dx, dz)) * nav.cell;
+    return (dx + dz) * nav.cell;
   };
   const heap = new MinHeap();
   gScore[from] = 0;
   heap.push(heuristic(from), from);
   while (heap.size) {
     const { value } = heap.pop();
+    if (closed[value]) continue;
+    closed[value] = 1;
     if (value === to) {
       const cells = [to];
       let cursor = to;
-      while (parent[cursor] !== -1) {
+      let guard = 0;
+      while (parent[cursor] !== -1 && guard++ < total) {
         cursor = parent[cursor];
         cells.push(cursor);
       }
@@ -391,17 +293,20 @@ function aStarCells(nav: NavGrid, from: number, to: number): number[] | null {
     }
     const col = value % nav.cols;
     const row = Math.floor(value / nav.cols);
-    for (const [dc, dr, step] of NEIGHBORS) {
+    const prevDir = dirFrom[value];
+    for (let dir = 0; dir < ORTHO_NEIGHBORS.length; dir++) {
+      const [dc, dr] = ORTHO_NEIGHBORS[dir];
       const nc = col + dc;
       const nr = row + dr;
       if (nc < 0 || nr < 0 || nc >= nav.cols || nr >= nav.rows) continue;
       const neighbor = nr * nav.cols + nc;
-      if (nav.blocked[neighbor]) continue;
-      if (dc !== 0 && dr !== 0 && (nav.blocked[row * nav.cols + nc] || nav.blocked[nr * nav.cols + col])) continue;
-      const tentative = gScore[value] + step * nav.cell;
+      if (nav.blocked[neighbor] || closed[neighbor]) continue;
+      const turnPenalty = prevDir !== -1 && prevDir !== dir ? nav.cell * 0.2 : 0;
+      const tentative = gScore[value] + nav.cell + stepPenalty(nav, neighbor) + turnPenalty;
       if (tentative < gScore[neighbor]) {
         gScore[neighbor] = tentative;
         parent[neighbor] = value;
+        dirFrom[neighbor] = dir;
         heap.push(tentative + heuristic(neighbor), neighbor);
       }
     }
@@ -409,50 +314,49 @@ function aStarCells(nav: NavGrid, from: number, to: number): number[] | null {
   return null;
 }
 
-function hasLineOfSight(nav: NavGrid, from: number, to: number): boolean {
-  let col = from % nav.cols;
-  let row = Math.floor(from / nav.cols);
-  const toCol = to % nav.cols;
-  const toRow = Math.floor(to / nav.cols);
-  const dc = Math.abs(toCol - col);
-  const dr = Math.abs(toRow - row);
-  const sc = col < toCol ? 1 : -1;
-  const sr = row < toRow ? 1 : -1;
-  let error = dc - dr;
-  for (;;) {
-    if (nav.blocked[row * nav.cols + col]) return false;
-    if (col === toCol && row === toRow) return true;
-    const doubled = error * 2;
-    const stepCol = doubled > -dr;
-    const stepRow = doubled < dc;
-    if (stepCol && stepRow && (nav.blocked[row * nav.cols + col + sc] || nav.blocked[(row + sr) * nav.cols + col])) return false;
-    if (stepCol) {
-      error -= dr;
-      col += sc;
-    }
-    if (stepRow) {
-      error += dc;
-      row += sr;
-    }
+/** Merges consecutive collinear grid steps into clean orthogonal segments without cutting corners across racks. */
+function compressOrthogonal(nav: NavGrid, cells: number[]): Point2[] {
+  if (!cells.length) return [];
+  const points = cells.map((cell) => cellCenter(nav, cell));
+  if (points.length <= 2) return points;
+  const out: Point2[] = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const prev = out[out.length - 1];
+    const curr = points[i];
+    const next = points[i + 1];
+    const dx1 = Math.sign(curr.x - prev.x);
+    const dz1 = Math.sign(curr.z - prev.z);
+    const dx2 = Math.sign(next.x - curr.x);
+    const dz2 = Math.sign(next.z - curr.z);
+    if (dx1 !== dx2 || dz1 !== dz2) out.push(curr);
   }
+  out.push(points[points.length - 1]);
+  return out;
 }
 
-/** Walkable polyline between two world points on the aisle graph (string-pulled A* path). */
+/** Walkable orthogonal polyline between two aisle points; falls back to the nearest connected aisle cell, never piercing walls. */
 export function findWalkPath(nav: NavGrid, from: Point2, to: Point2): Point2[] {
   const start = nearestWalkableCell(nav, from);
   const goal = nearestWalkableCell(nav, to);
-  const cells = aStarCells(nav, start, goal);
-  if (!cells) return [from, to];
-  const kept: number[] = [cells[0]];
-  let anchor = 0;
-  for (let index = 2; index < cells.length; index++) {
-    if (!hasLineOfSight(nav, cells[anchor], cells[index])) {
-      kept.push(cells[index - 1]);
-      anchor = index - 1;
+  let cells = aStarCells(nav, start, goal);
+  if (!cells) {
+    // Goal fell in a disconnected pocket: walk to the closest reachable cell on the start component.
+    const dist = dijkstraFrom(nav, start);
+    const target = cellCenter(nav, goal);
+    let bestCell = start;
+    let bestScore = Infinity;
+    for (let i = 0; i < dist.length; i++) {
+      if (!Number.isFinite(dist[i])) continue;
+      const p = cellCenter(nav, i);
+      const d = Math.hypot(p.x - target.x, p.z - target.z);
+      if (d < bestScore) {
+        bestScore = d;
+        bestCell = i;
+      }
     }
+    cells = aStarCells(nav, start, bestCell) ?? [start];
   }
-  if (cells.length > 1) kept.push(cells[cells.length - 1]);
-  return [from, ...kept.map((cell) => cellCenter(nav, cell)), to];
+  return compressOrthogonal(nav, cells);
 }
 
 const polylineLength = (points: Point2[]) =>
@@ -460,7 +364,7 @@ const polylineLength = (points: Point2[]) =>
 
 export interface PickStop {
   item: WarehousePickJobItem;
-  bin: BinSlot;
+  level: RackLevel;
   point: Point2;
   /** 1-based position in the sheet order (by `lineNumber`). */
   sheetPosition: number;
@@ -528,16 +432,16 @@ export function planPickRoute(layout: WarehouseLayout, job: PickJobView): PickRo
   const unresolvedItems: WarehousePickJobItem[] = [];
   job.items.forEach((item, position) => {
     const spaceId = (item.actualWarehouseSpace ?? item.suggestedWarehouseSpace)?.id;
-    const bin = spaceId ? layout.binBySpaceId.get(spaceId) : undefined;
-    if (!bin) {
+    const level = spaceId ? layout.levelBySpaceId.get(spaceId) : undefined;
+    if (!level) {
       unresolvedItems.push(item);
       return;
     }
-    stops.push({ item, bin, point: { x: bin.cx, z: bin.cz }, sheetPosition: position + 1 });
+    stops.push({ item, level, point: level.accessPoint, sheetPosition: position + 1 });
   });
 
   const nav = layout.nav;
-  // node 0 = entrance, nodes 1..n = stops, node n+1 = dispatch point
+  // node 0 = entrance, nodes 1..n = aisle-front stops, node n+1 = dispatch point
   const nodePoints: Point2[] = [layout.entryPoint, ...stops.map((stop) => stop.point), layout.dispatchPoint];
   const nodeCells = nodePoints.map((point) => nearestWalkableCell(nav, point));
   const matrix = nodeCells.map(() => nodeCells.map(() => 0));
@@ -571,10 +475,20 @@ export function planPickRoute(layout: WarehouseLayout, job: PickJobView): PickRo
   };
 }
 
+/** Assigns 1-based stop numbers per unique level `spaceId` in visit order so shared-level lines share one marker. */
+export function getStopNumberBySpaceId(plan: PickRoutePlan, strategy: 'sheet' | 'optimized'): Map<string, number> {
+  const stopBySpaceId = new Map<string, number>();
+  for (const stopIndex of plan[strategy].order) {
+    const spaceId = plan.stops[stopIndex]?.level.spaceId;
+    if (spaceId && !stopBySpaceId.has(spaceId)) stopBySpaceId.set(spaceId, stopBySpaceId.size + 1);
+  }
+  return stopBySpaceId;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Global search (Cmd/Ctrl+K)
 // ---------------------------------------------------------------------------------------------
-export type SearchKind = 'bin' | 'material' | 'lot' | 'pickJob' | 'tag' | 'dispatch' | 'delivery' | 'batch';
+export type SearchKind = 'level' | 'material' | 'lot' | 'pickJob' | 'tag' | 'dispatch' | 'delivery' | 'batch';
 export interface SearchEntry {
   id: string;
   kind: SearchKind;
@@ -588,7 +502,7 @@ export interface SearchEntry {
   deliveryId?: string;
 }
 export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
-  bin: 'Bin',
+  level: 'Level',
   material: 'Material',
   lot: 'Lot',
   pickJob: 'Pick job',
@@ -607,19 +521,19 @@ export function getSearchIndex(): SearchEntry[] {
     entries.push({ ...entry, haystack: terms.filter(Boolean).join(' ').toLowerCase() });
 
   for (const space of data.warehouseSpaces) {
-    if (space.spaceType !== 'SHELF_LEVEL') continue;
+    if (space.spaceType !== 'LEVEL' && space.spaceType !== 'BIN' && space.spaceType !== 'FLOOR_SPOT') continue;
     const code = data.warehouseCodeBySpaceId.get(space.id);
     if (!code) continue;
-    const stock = getBinStock(space.id);
+    const stock = getLevelStock(space.id);
     add(
-      { id: `bin-${space.id}`, kind: 'bin', title: space.code, subtitle: `${space.fullPath ?? ''} · ${stock.quantity > 0 ? 'stocked' : 'empty'}`, warehouseCode: code, spaceId: space.id },
+      { id: `level-${space.id}`, kind: 'level', title: space.code, subtitle: `${space.fullPath ?? ''} · ${stock.quantity > 0 ? 'stocked' : 'empty'}`, warehouseCode: code, spaceId: space.id },
       space.code,
       space.fullPath,
     );
   }
-  const firstBinByMaterial = new Map<string, string>();
+  const firstLevelByMaterial = new Map<string, string>();
   for (const balance of data.balances) {
-    if (balance.warehouseSpaceId && !firstBinByMaterial.has(balance.materialItemId)) firstBinByMaterial.set(balance.materialItemId, balance.warehouseSpaceId);
+    if (balance.warehouseSpaceId && !firstLevelByMaterial.has(balance.materialItemId)) firstLevelByMaterial.set(balance.materialItemId, balance.warehouseSpaceId);
     const material = data.materialItemById.get(balance.materialItemId);
     const space = balance.warehouseSpaceId ? data.spaceById.get(balance.warehouseSpaceId) : undefined;
     add(
@@ -636,7 +550,7 @@ export function getSearchIndex(): SearchEntry[] {
     );
   }
   for (const material of data.materialItems) {
-    const spaceId = firstBinByMaterial.get(material.id);
+    const spaceId = firstLevelByMaterial.get(material.id);
     add(
       {
         id: `material-${material.id}`,
@@ -706,7 +620,7 @@ export function searchEntries(query: string, limit = 40): SearchEntry[] {
     if (!terms.every((term) => entry.haystack.includes(term))) continue;
     const title = entry.title.toLowerCase();
     const score = title === needle ? 0 : title.startsWith(needle) ? 1 : title.includes(needle) ? 2 : 3;
-    scored.push({ entry, score: score * 10 + (entry.kind === 'bin' ? 1 : 0) });
+    scored.push({ entry, score: score * 10 + (entry.kind === 'level' ? 1 : 0) });
   }
   return scored.sort((a, b) => a.score - b.score).slice(0, limit).map((row) => row.entry);
 }

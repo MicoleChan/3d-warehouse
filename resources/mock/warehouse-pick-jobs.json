@@ -22,7 +22,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "NORMAL",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -45,7 +45,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "NORMAL",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -68,7 +68,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "URGENT",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -137,7 +137,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "NORMAL",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -206,7 +206,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "NORMAL",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -229,7 +229,7 @@
       "assignedBy": "wh.office.chen",
       "priority": "NORMAL",
       "requiredAt": "2026-09-23T12:00:00Z",
-      "remark": "5號 拣货作业（INTEGRATED）",
+      "remark": "5號 拣货作业",
       "storageLocation": {
         "id": "10000001-0000-4000-8000-000000000001",
         "code": "WH-MAIN",
@@ -254,8 +254,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU836770",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 997.0,
-      "pickedQuantity": 997.0,
+      "plannedQuantity": 997,
+      "pickedQuantity": 997,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002bfa2",
@@ -265,8 +265,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -286,11 +286,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
-      "dispatchZoneReceivedQuantity": 997.0,
-      "dispatchZoneVerifiedQuantity": 997.0,
+      "dispatchZoneReceivedQuantity": 997,
+      "dispatchZoneVerifiedQuantity": 997,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -304,8 +304,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU836771",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 241.0,
-      "pickedQuantity": 241.0,
+      "plannedQuantity": 241,
+      "pickedQuantity": 241,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002bfa2",
@@ -315,8 +315,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -336,11 +336,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
-      "dispatchZoneReceivedQuantity": 241.0,
-      "dispatchZoneVerifiedQuantity": 241.0,
+      "dispatchZoneReceivedQuantity": 241,
+      "dispatchZoneVerifiedQuantity": 241,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -354,8 +354,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU836770",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 780.0,
-      "pickedQuantity": 780.0,
+      "plannedQuantity": 780,
+      "pickedQuantity": 780,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002bfa3",
@@ -365,8 +365,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -386,11 +386,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
-      "dispatchZoneReceivedQuantity": 780.0,
-      "dispatchZoneVerifiedQuantity": 780.0,
+      "dispatchZoneReceivedQuantity": 780,
+      "dispatchZoneVerifiedQuantity": 780,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -404,8 +404,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU836771",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 458.0,
-      "pickedQuantity": 458.0,
+      "plannedQuantity": 458,
+      "pickedQuantity": 458,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002bfa3",
@@ -415,8 +415,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -436,11 +436,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021a",
-        "code": "W05.A00.R03.L03",
-        "fullPath": "5號-0巷-3架-3層"
+        "code": "W05.R03.L03",
+        "fullPath": "5號-3架-3層"
       },
-      "dispatchZoneReceivedQuantity": 458.0,
-      "dispatchZoneVerifiedQuantity": 458.0,
+      "dispatchZoneReceivedQuantity": 458,
+      "dispatchZoneVerifiedQuantity": 458,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -454,8 +454,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839311",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 31.0,
-      "pickedQuantity": 31.0,
+      "plannedQuantity": 31,
+      "pickedQuantity": 31,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002c850",
@@ -465,8 +465,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -486,11 +486,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
-      "dispatchZoneReceivedQuantity": 31.0,
-      "dispatchZoneVerifiedQuantity": 31.0,
+      "dispatchZoneReceivedQuantity": 31,
+      "dispatchZoneVerifiedQuantity": 31,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -504,8 +504,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839953",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 31.0,
-      "pickedQuantity": 31.0,
+      "plannedQuantity": 31,
+      "pickedQuantity": 31,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002c850",
@@ -515,8 +515,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000903",
@@ -536,11 +536,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
-      "dispatchZoneReceivedQuantity": 31.0,
-      "dispatchZoneVerifiedQuantity": 31.0,
+      "dispatchZoneReceivedQuantity": 31,
+      "dispatchZoneVerifiedQuantity": 31,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -554,8 +554,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU838006",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 300.0,
-      "pickedQuantity": 300.0,
+      "plannedQuantity": 300,
+      "pickedQuantity": 300,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002c275",
@@ -565,8 +565,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000201",
-        "code": "W05.A00.R02.L17",
-        "fullPath": "5號-0巷-2架-17層"
+        "code": "W05.R02.L17",
+        "fullPath": "5號-2架-17層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -586,11 +586,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000201",
-        "code": "W05.A00.R02.L17",
-        "fullPath": "5號-0巷-2架-17層"
+        "code": "W05.R02.L17",
+        "fullPath": "5號-2架-17層"
       },
-      "dispatchZoneReceivedQuantity": 300.0,
-      "dispatchZoneVerifiedQuantity": 300.0,
+      "dispatchZoneReceivedQuantity": 300,
+      "dispatchZoneVerifiedQuantity": 300,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -604,8 +604,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU838719",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 200.0,
-      "pickedQuantity": 200.0,
+      "plannedQuantity": 200,
+      "pickedQuantity": 200,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002c274",
@@ -615,8 +615,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000201",
-        "code": "W05.A00.R02.L17",
-        "fullPath": "5號-0巷-2架-17層"
+        "code": "W05.R02.L17",
+        "fullPath": "5號-2架-17層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -636,11 +636,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000201",
-        "code": "W05.A00.R02.L17",
-        "fullPath": "5號-0巷-2架-17層"
+        "code": "W05.R02.L17",
+        "fullPath": "5號-2架-17層"
       },
-      "dispatchZoneReceivedQuantity": 200.0,
-      "dispatchZoneVerifiedQuantity": 200.0,
+      "dispatchZoneReceivedQuantity": 200,
+      "dispatchZoneVerifiedQuantity": 200,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -654,8 +654,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU837425",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 12.0,
-      "pickedQuantity": 12.0,
+      "plannedQuantity": 12,
+      "pickedQuantity": 12,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000001fe34",
@@ -665,8 +665,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -686,11 +686,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022c",
-        "code": "W05.A00.R04.L05",
-        "fullPath": "5號-0巷-4架-5層"
+        "code": "W05.R04.L05",
+        "fullPath": "5號-4架-5層"
       },
-      "dispatchZoneReceivedQuantity": 12.0,
-      "dispatchZoneVerifiedQuantity": 12.0,
+      "dispatchZoneReceivedQuantity": 12,
+      "dispatchZoneVerifiedQuantity": 12,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -704,8 +704,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU837247",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 100.0,
-      "pickedQuantity": 80.0,
+      "plannedQuantity": 100,
+      "pickedQuantity": 80,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000000194e",
@@ -715,8 +715,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -736,12 +736,12 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
-      "shortageReason": "货架 W05.A00.R02.L11 实盘短缺 20 件，差额释放",
-      "dispatchZoneReceivedQuantity": 80.0,
-      "dispatchZoneVerifiedQuantity": 80.0,
+      "shortageReason": "货架 W05.R02.L11 实盘短缺 20 件，差额释放",
+      "dispatchZoneReceivedQuantity": 80,
+      "dispatchZoneVerifiedQuantity": 80,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -755,8 +755,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840978",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 7.0,
-      "pickedQuantity": 7.0,
+      "plannedQuantity": 7,
+      "pickedQuantity": 7,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000021a32",
@@ -766,8 +766,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000226",
-        "code": "W05.A00.R04.L14",
-        "fullPath": "5號-0巷-4架-14層"
+        "code": "W05.R04.L14",
+        "fullPath": "5號-4架-14層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -787,11 +787,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000226",
-        "code": "W05.A00.R04.L14",
-        "fullPath": "5號-0巷-4架-14層"
+        "code": "W05.R04.L14",
+        "fullPath": "5號-4架-14層"
       },
-      "dispatchZoneReceivedQuantity": 7.0,
-      "dispatchZoneVerifiedQuantity": 7.0,
+      "dispatchZoneReceivedQuantity": 7,
+      "dispatchZoneVerifiedQuantity": 7,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -805,8 +805,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840978",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 40.0,
-      "pickedQuantity": 40.0,
+      "plannedQuantity": 40,
+      "pickedQuantity": 40,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000021a33",
@@ -816,8 +816,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000226",
-        "code": "W05.A00.R04.L14",
-        "fullPath": "5號-0巷-4架-14層"
+        "code": "W05.R04.L14",
+        "fullPath": "5號-4架-14層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -837,11 +837,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000226",
-        "code": "W05.A00.R04.L14",
-        "fullPath": "5號-0巷-4架-14層"
+        "code": "W05.R04.L14",
+        "fullPath": "5號-4架-14層"
       },
-      "dispatchZoneReceivedQuantity": 40.0,
-      "dispatchZoneVerifiedQuantity": 40.0,
+      "dispatchZoneReceivedQuantity": 40,
+      "dispatchZoneVerifiedQuantity": 40,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -855,8 +855,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839572",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 104.0,
-      "pickedQuantity": 104.0,
+      "plannedQuantity": 104,
+      "pickedQuantity": 104,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002698f",
@@ -866,8 +866,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000025e",
-        "code": "W05.A00.R09.L05",
-        "fullPath": "5號-0巷-9架-5層"
+        "code": "W05.R09.L05",
+        "fullPath": "5號-9架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -887,11 +887,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000025e",
-        "code": "W05.A00.R09.L05",
-        "fullPath": "5號-0巷-9架-5層"
+        "code": "W05.R09.L05",
+        "fullPath": "5號-9架-5層"
       },
-      "dispatchZoneReceivedQuantity": 104.0,
-      "dispatchZoneVerifiedQuantity": 104.0,
+      "dispatchZoneReceivedQuantity": 104,
+      "dispatchZoneVerifiedQuantity": 104,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -905,8 +905,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839572",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 103.0,
-      "pickedQuantity": 103.0,
+      "plannedQuantity": 103,
+      "pickedQuantity": 103,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000026990",
@@ -916,8 +916,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000025e",
-        "code": "W05.A00.R09.L05",
-        "fullPath": "5號-0巷-9架-5層"
+        "code": "W05.R09.L05",
+        "fullPath": "5號-9架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -937,11 +937,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000025e",
-        "code": "W05.A00.R09.L05",
-        "fullPath": "5號-0巷-9架-5層"
+        "code": "W05.R09.L05",
+        "fullPath": "5號-9架-5層"
       },
-      "dispatchZoneReceivedQuantity": 103.0,
-      "dispatchZoneVerifiedQuantity": 103.0,
+      "dispatchZoneReceivedQuantity": 103,
+      "dispatchZoneVerifiedQuantity": 103,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -955,8 +955,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840440",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 32.0,
-      "pickedQuantity": 32.0,
+      "plannedQuantity": 32,
+      "pickedQuantity": 32,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001681",
@@ -966,8 +966,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -987,8 +987,8 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       }
     },
     {
@@ -1001,8 +1001,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU824056",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 32.0,
-      "pickedQuantity": 32.0,
+      "plannedQuantity": 32,
+      "pickedQuantity": 32,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001ebd",
@@ -1012,8 +1012,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021c",
-        "code": "W05.A00.R03.L05",
-        "fullPath": "5號-0巷-3架-5層"
+        "code": "W05.R03.L05",
+        "fullPath": "5號-3架-5層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -1033,8 +1033,8 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021c",
-        "code": "W05.A00.R03.L05",
-        "fullPath": "5號-0巷-3架-5層"
+        "code": "W05.R03.L05",
+        "fullPath": "5號-3架-5層"
       }
     },
     {
@@ -1047,8 +1047,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839931",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 16.0,
-      "pickedQuantity": 16.0,
+      "plannedQuantity": 16,
+      "pickedQuantity": 16,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000003123",
@@ -1058,8 +1058,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021f",
-        "code": "W05.A00.R03.L08",
-        "fullPath": "5號-0巷-3架-8層"
+        "code": "W05.R03.L08",
+        "fullPath": "5號-3架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -1079,8 +1079,8 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021f",
-        "code": "W05.A00.R03.L08",
-        "fullPath": "5號-0巷-3架-8層"
+        "code": "W05.R03.L08",
+        "fullPath": "5號-3架-8層"
       }
     },
     {
@@ -1093,8 +1093,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839931",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 16.0,
-      "pickedQuantity": 16.0,
+      "plannedQuantity": 16,
+      "pickedQuantity": 16,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000003124",
@@ -1104,8 +1104,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021f",
-        "code": "W05.A00.R03.L08",
-        "fullPath": "5號-0巷-3架-8層"
+        "code": "W05.R03.L08",
+        "fullPath": "5號-3架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -1125,8 +1125,8 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000021f",
-        "code": "W05.A00.R03.L08",
-        "fullPath": "5號-0巷-3架-8層"
+        "code": "W05.R03.L08",
+        "fullPath": "5號-3架-8層"
       }
     },
     {
@@ -1150,8 +1150,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1171,8 +1171,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       }
     },
     {
@@ -1196,8 +1196,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000165",
-        "code": "W02.A00.R16.L04",
-        "fullPath": "2號-0巷-16架-4層"
+        "code": "W02.R16.L04",
+        "fullPath": "2號-16架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1217,8 +1217,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000165",
-        "code": "W02.A00.R16.L04",
-        "fullPath": "2號-0巷-16架-4層"
+        "code": "W02.R16.L04",
+        "fullPath": "2號-16架-4層"
       }
     },
     {
@@ -1242,8 +1242,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000181",
-        "code": "W02.A00.R19.L06",
-        "fullPath": "2號-0巷-19架-6層"
+        "code": "W02.R19.L06",
+        "fullPath": "2號-19架-6層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1263,8 +1263,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000181",
-        "code": "W02.A00.R19.L06",
-        "fullPath": "2號-0巷-19架-6層"
+        "code": "W02.R19.L06",
+        "fullPath": "2號-19架-6層"
       }
     },
     {
@@ -1288,8 +1288,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000155",
-        "code": "W02.A00.R14.L04",
-        "fullPath": "2號-0巷-14架-4層"
+        "code": "W02.R14.L04",
+        "fullPath": "2號-14架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1309,8 +1309,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000155",
-        "code": "W02.A00.R14.L04",
-        "fullPath": "2號-0巷-14架-4層"
+        "code": "W02.R14.L04",
+        "fullPath": "2號-14架-4層"
       }
     },
     {
@@ -1334,8 +1334,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000155",
-        "code": "W02.A00.R14.L04",
-        "fullPath": "2號-0巷-14架-4層"
+        "code": "W02.R14.L04",
+        "fullPath": "2號-14架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1355,8 +1355,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000155",
-        "code": "W02.A00.R14.L04",
-        "fullPath": "2號-0巷-14架-4層"
+        "code": "W02.R14.L04",
+        "fullPath": "2號-14架-4層"
       }
     },
     {
@@ -1380,8 +1380,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000015c",
-        "code": "W02.A00.R15.L03",
-        "fullPath": "2號-0巷-15架-3層"
+        "code": "W02.R15.L03",
+        "fullPath": "2號-15架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1401,8 +1401,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000015c",
-        "code": "W02.A00.R15.L03",
-        "fullPath": "2號-0巷-15架-3層"
+        "code": "W02.R15.L03",
+        "fullPath": "2號-15架-3層"
       }
     },
     {
@@ -1426,8 +1426,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1447,8 +1447,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       }
     },
     {
@@ -1472,8 +1472,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000901",
@@ -1493,8 +1493,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000164",
-        "code": "W02.A00.R16.L03",
-        "fullPath": "2號-0巷-16架-3層"
+        "code": "W02.R16.L03",
+        "fullPath": "2號-16架-3層"
       }
     },
     {
@@ -1507,8 +1507,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 842.0,
-      "pickedQuantity": 842.0,
+      "plannedQuantity": 842,
+      "pickedQuantity": 842,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001795",
@@ -1518,8 +1518,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-0000000008fd",
@@ -1539,11 +1539,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
-      "dispatchZoneReceivedQuantity": 842.0,
-      "dispatchZoneVerifiedQuantity": 842.0,
+      "dispatchZoneReceivedQuantity": 842,
+      "dispatchZoneVerifiedQuantity": 842,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -1557,8 +1557,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 842.0,
-      "pickedQuantity": 842.0,
+      "plannedQuantity": 842,
+      "pickedQuantity": 842,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001795",
@@ -1568,8 +1568,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-0000000008fd",
@@ -1589,11 +1589,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
-      "dispatchZoneReceivedQuantity": 842.0,
-      "dispatchZoneVerifiedQuantity": 842.0,
+      "dispatchZoneReceivedQuantity": 842,
+      "dispatchZoneVerifiedQuantity": 842,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -1607,8 +1607,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 842.0,
-      "pickedQuantity": 842.0,
+      "plannedQuantity": 842,
+      "pickedQuantity": 842,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001795",
@@ -1618,8 +1618,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-0000000008fd",
@@ -1639,11 +1639,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
-      "dispatchZoneReceivedQuantity": 842.0,
-      "dispatchZoneVerifiedQuantity": 842.0,
+      "dispatchZoneReceivedQuantity": 842,
+      "dispatchZoneVerifiedQuantity": 842,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -1657,8 +1657,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU840441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 780.0,
-      "pickedQuantity": 780.0,
+      "plannedQuantity": 780,
+      "pickedQuantity": 780,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000001795",
@@ -1668,8 +1668,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-0000000008fd",
@@ -1689,11 +1689,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001fb",
-        "code": "W05.A00.R02.L11",
-        "fullPath": "5號-0巷-2架-11層"
+        "code": "W05.R02.L11",
+        "fullPath": "5號-2架-11層"
       },
-      "dispatchZoneReceivedQuantity": 780.0,
-      "dispatchZoneVerifiedQuantity": 780.0,
+      "dispatchZoneReceivedQuantity": 780,
+      "dispatchZoneVerifiedQuantity": 780,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -1707,8 +1707,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU841360",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 2.0,
-      "pickedQuantity": 2.0,
+      "plannedQuantity": 2,
+      "pickedQuantity": 2,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-0000000235be",
@@ -1718,8 +1718,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000904",
@@ -1739,8 +1739,8 @@
       "pickedBy": "wh.picker.w01",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       }
     },
     {
@@ -1753,8 +1753,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839413",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 30.0,
-      "pickedQuantity": 30.0,
+      "plannedQuantity": 30,
+      "pickedQuantity": 30,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000029e26",
@@ -1764,8 +1764,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000904",
@@ -1785,8 +1785,8 @@
       "pickedBy": "wh.picker.w01",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       }
     },
     {
@@ -1799,8 +1799,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839412",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 45.0,
-      "pickedQuantity": 45.0,
+      "plannedQuantity": 45,
+      "pickedQuantity": 45,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000029e25",
@@ -1810,8 +1810,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000904",
@@ -1831,8 +1831,8 @@
       "pickedBy": "wh.picker.w01",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       }
     },
     {
@@ -1845,8 +1845,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU839414",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 15.0,
-      "pickedQuantity": 15.0,
+      "plannedQuantity": 15,
+      "pickedQuantity": 15,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000029e27",
@@ -1856,8 +1856,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000904",
@@ -1877,8 +1877,8 @@
       "pickedBy": "wh.picker.w01",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000000eb",
-        "code": "W01.A00.R00.L00",
-        "fullPath": "1號-0巷-0架-0層"
+        "code": "W01.F01",
+        "fullPath": "1號-1號地面位"
       }
     },
     {
@@ -1902,8 +1902,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -1923,8 +1923,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       }
     },
     {
@@ -1948,8 +1948,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -1969,8 +1969,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       }
     },
     {
@@ -1994,8 +1994,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -2015,8 +2015,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       }
     },
     {
@@ -2040,8 +2040,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000902",
@@ -2061,8 +2061,8 @@
       "pickedBy": "wh.picker.w02",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-000000000183",
-        "code": "W02.A00.R19.L08",
-        "fullPath": "2號-0巷-19架-8層"
+        "code": "W02.R19.L08",
+        "fullPath": "2號-19架-8層"
       }
     },
     {
@@ -2075,8 +2075,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU780486",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 152.0,
-      "pickedQuantity": 152.0,
+      "plannedQuantity": 152,
+      "pickedQuantity": 152,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002b9d4",
@@ -2086,8 +2086,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001d3",
-        "code": "W05.A00.R01.L17",
-        "fullPath": "5號-0巷-1架-17層"
+        "code": "W05.R01.L17",
+        "fullPath": "5號-1架-17層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -2107,11 +2107,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001d3",
-        "code": "W05.A00.R01.L17",
-        "fullPath": "5號-0巷-1架-17層"
+        "code": "W05.R01.L17",
+        "fullPath": "5號-1架-17層"
       },
-      "dispatchZoneReceivedQuantity": 152.0,
-      "dispatchZoneVerifiedQuantity": 152.0,
+      "dispatchZoneReceivedQuantity": 152,
+      "dispatchZoneVerifiedQuantity": 152,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -2125,8 +2125,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU780486",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 152.0,
-      "pickedQuantity": 152.0,
+      "plannedQuantity": 152,
+      "pickedQuantity": 152,
       "pickItemStatus": "DISPATCHED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-00000002b9d5",
@@ -2136,8 +2136,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001d3",
-        "code": "W05.A00.R01.L17",
-        "fullPath": "5號-0巷-1架-17層"
+        "code": "W05.R01.L17",
+        "fullPath": "5號-1架-17層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -2157,11 +2157,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-0000000001d3",
-        "code": "W05.A00.R01.L17",
-        "fullPath": "5號-0巷-1架-17層"
+        "code": "W05.R01.L17",
+        "fullPath": "5號-1架-17層"
       },
-      "dispatchZoneReceivedQuantity": 152.0,
-      "dispatchZoneVerifiedQuantity": 152.0,
+      "dispatchZoneReceivedQuantity": 152,
+      "dispatchZoneVerifiedQuantity": 152,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -2175,8 +2175,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU814039",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 119.0,
-      "pickedQuantity": 119.0,
+      "plannedQuantity": 119,
+      "pickedQuantity": 119,
       "pickItemStatus": "DISPATCH_VERIFIED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000024324",
@@ -2186,8 +2186,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -2207,11 +2207,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
-      "dispatchZoneReceivedQuantity": 119.0,
-      "dispatchZoneVerifiedQuantity": 119.0,
+      "dispatchZoneReceivedQuantity": 119,
+      "dispatchZoneVerifiedQuantity": 119,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -2225,8 +2225,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU826441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 34.0,
-      "pickedQuantity": 34.0,
+      "plannedQuantity": 34,
+      "pickedQuantity": 34,
       "pickItemStatus": "DISPATCH_VERIFIED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000024324",
@@ -2236,8 +2236,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -2257,11 +2257,11 @@
       "pickedBy": "wh.picker.w05",
       "actualWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
-      "dispatchZoneReceivedQuantity": 34.0,
-      "dispatchZoneVerifiedQuantity": 34.0,
+      "dispatchZoneReceivedQuantity": 34,
+      "dispatchZoneVerifiedQuantity": 34,
       "dispatchZoneVerifiedAt": "2026-09-23T15:10:00Z",
       "dispatchZoneVerifiedBy": "wh.dispatch.zhao"
     },
@@ -2275,8 +2275,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU786525",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 68.0,
-      "pickedQuantity": 0.0,
+      "plannedQuantity": 68,
+      "pickedQuantity": 0,
       "pickItemStatus": "PLANNED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000024325",
@@ -2286,8 +2286,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",
@@ -2314,8 +2314,8 @@
       "printedAt": "2026-09-22T09:00:00Z",
       "lotNumber": "PU826441",
       "qualityGrade": "GOOD",
-      "plannedQuantity": 85.0,
-      "pickedQuantity": 0.0,
+      "plannedQuantity": 85,
+      "pickedQuantity": 0,
       "pickItemStatus": "PLANNED",
       "materialItem": {
         "id": "10000004-0000-4000-8000-000000024325",
@@ -2325,8 +2325,8 @@
       },
       "suggestedWarehouseSpace": {
         "id": "10000002-0000-4000-8000-00000000022b",
-        "code": "W05.A00.R04.L04",
-        "fullPath": "5號-0巷-4架-4層"
+        "code": "W05.R04.L04",
+        "fullPath": "5號-4架-4層"
       },
       "receivingStorageLocation": {
         "id": "10000001-0000-4000-8000-000000000905",

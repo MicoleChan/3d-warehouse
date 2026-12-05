@@ -8,7 +8,7 @@
 // Enumerations (aligned with resources/types/enums.ts)
 // ---------------------------------------------------------------------------------------------
 export type UnitOfMeasurement = 'PC' | 'PR' | 'SET' | 'KG' | 'G' | 'MM' | 'CM' | 'M';
-export type WarehouseSpaceType = 'WAREHOUSE' | 'ZONE' | 'AISLE' | 'RACK' | 'SHELF_LEVEL';
+export type WarehouseSpaceType = 'WAREHOUSE' | 'ZONE' | 'AISLE' | 'RACK' | 'LEVEL' | 'BIN' | 'FLOOR_SPOT';
 export type QualityGrade =
   | 'GOOD'
   | 'DEFECTIVE'

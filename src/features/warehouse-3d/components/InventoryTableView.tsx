@@ -4,9 +4,9 @@ import type { ReactElement } from 'react';
 import { useMemo } from 'react';
 import { warehouseDataset } from '../domain/dataset';
 import type { QualityGrade, WarehouseCode } from '../domain/types';
-import { formatQuantity, QUALITY_GRADE_LABEL } from '../domain/warehouseAnalytics';
+import { formatQuantity, pluralize, QUALITY_GRADE_LABEL } from '../domain/warehouseAnalytics';
 import { useWarehouseState, useWarehouseStoreInstance } from '../domain/warehouseStore';
-import { Badge, gradeTone } from './BinDetailDrawer';
+import { Badge, gradeTone } from './LevelDetailDrawer';
 
 /** Tabular inventory ledger filtered by warehouse, quality grade and reservation. */
 export function InventoryTableView({ warehouseCode }: { warehouseCode: WarehouseCode | null }): ReactElement {
@@ -35,10 +35,10 @@ export function InventoryTableView({ warehouseCode }: { warehouseCode: Warehouse
       <header className="view-head">
         <div>
           <div className="eyebrow">Inventory ledger</div>
-          <h2>{warehouseCode ?? 'All warehouses'} · {rows.length} balances</h2>
+          <h2>{warehouseCode ?? 'All warehouses'} · {pluralize(rows.length, 'balance')}</h2>
         </div>
         <div className="view-filters">
-          <input className="field-input" placeholder="Filter stock number, lot, bin…" value={filters.query} onChange={(event) => store.setFilters({ query: event.target.value })} />
+          <input className="field-input" placeholder="Filter stock number, lot, location…" value={filters.query} onChange={(event) => store.setFilters({ query: event.target.value })} />
           <select className="field-input" value={filters.grade} onChange={(event) => store.setFilters({ grade: event.target.value as QualityGrade | 'ALL' })}>
             <option value="ALL">All grades</option>
             {(Object.keys(QUALITY_GRADE_LABEL) as QualityGrade[]).map((grade) => (
@@ -57,22 +57,20 @@ export function InventoryTableView({ warehouseCode }: { warehouseCode: Warehouse
         <table className="tbl">
           <thead>
             <tr>
-              <th>WH</th>
-              <th>Bin</th>
+              <th>Location</th>
               <th>Stock number</th>
               <th>Description</th>
               <th>Lot</th>
               <th>Grade</th>
-              <th className="num">On hand</th>
+              <th className="num">In stock</th>
               <th className="num">Reserved</th>
               <th className="num">Available</th>
               <th>UoM</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ balance, material, space, code }) => (
-              <tr key={balance.id} className="is-click" onClick={() => balance.warehouseSpaceId && store.selectBin(balance.warehouseSpaceId, { fly: true })}>
-                <td>{code}</td>
+            {rows.map(({ balance, material, space }) => (
+              <tr key={balance.id} className="is-click" onClick={() => balance.warehouseSpaceId && store.selectLevel(balance.warehouseSpaceId, { fly: true })}>
                 <td className="mono">{space?.code}</td>
                 <td className="mono">{material?.stockNumber}</td>
                 <td className="clamp-cell">{material?.stockCode}</td>
@@ -88,8 +86,8 @@ export function InventoryTableView({ warehouseCode }: { warehouseCode: Warehouse
             ))}
             {!rows.length && (
               <tr>
-                <td colSpan={10} className="empty-cell">
-                  {warehouseCode === 'W06' ? 'W06 has no ledger balances in the mock dataset — its racks and bins are all empty.' : 'No balances match the current filters.'}
+                <td colSpan={9} className="empty-cell">
+                  {warehouseCode === 'W06' ? 'W06 has no ledger balances in the mock dataset — its racks and levels are all empty.' : 'No balances match the current filters.'}
                 </td>
               </tr>
             )}

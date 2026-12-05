@@ -4,9 +4,9 @@ import type { ReactElement } from 'react';
 import { useState } from 'react';
 import { warehouseDataset } from '../domain/dataset';
 import type { WarehouseCode } from '../domain/types';
-import { formatDateTime, formatQuantity, humanize, PICK_ITEM_STATUS_LABEL } from '../domain/warehouseAnalytics';
+import { formatDateTime, formatQuantity, formatRemark, humanize, PICK_ITEM_STATUS_LABEL, pluralize } from '../domain/warehouseAnalytics';
 import { useWarehouseStoreInstance } from '../domain/warehouseStore';
-import { Badge, pickStatusTone } from './BinDetailDrawer';
+import { Badge, pickStatusTone } from './LevelDetailDrawer';
 
 /** Pick jobs (`PKJ-*`) with their tag lines (`TAG-*`). Opening a job jumps to its warehouse and draws the 3D route. */
 export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseCode | null }): ReactElement {
@@ -19,16 +19,11 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
     <section className="view-panel glass">
       <header className="view-head">
         <div>
-          <div className="eyebrow">Stage 3 · Warehouse pick jobs</div>
+          <div className="eyebrow">Warehouse pick jobs</div>
           <h2>
-            {warehouseCode ?? 'All warehouses'} · {jobs.length} jobs
+            {warehouseCode ?? 'All warehouses'} · {pluralize(jobs.length, 'job')}
           </h2>
         </div>
-        {expanded && (
-          <button type="button" className="btn btn-primary" onClick={() => store.openPickJob(expanded.job.id)}>
-            Show {expanded.job.pickJobNumber} route in 3D
-          </button>
-        )}
       </header>
       <div className="tbl-wrap">
         <table className="tbl">
@@ -38,10 +33,11 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
               <th>WH</th>
               <th>Status</th>
               <th>Priority</th>
-              <th className="num">Lines</th>
+              <th className="num">Items</th>
               <th>Assigned</th>
               <th>Required</th>
               <th>Remark</th>
+              <th className="num">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -56,12 +52,24 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
                 <td className="num">{view.items.length}</td>
                 <td>{formatDateTime(view.job.assignedAt)}</td>
                 <td>{formatDateTime(view.job.requiredAt)}</td>
-                <td className="clamp-cell">{view.job.remark}</td>
+                <td className="clamp-cell">{formatRemark(view.job.remark)}</td>
+                <td className="num">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      store.openPickJob(view.job.id);
+                    }}
+                  >
+                    Show route
+                  </button>
+                </td>
               </tr>
             ))}
             {!jobs.length && (
               <tr>
-                <td colSpan={8} className="empty-cell">
+                <td colSpan={9} className="empty-cell">
                   No pick jobs in this warehouse.
                 </td>
               </tr>
@@ -71,7 +79,7 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
         {expanded && (
           <>
             <h3 className="tbl-sub">
-              {expanded.job.pickJobNumber} · tag lines ({expanded.items.length})
+              {expanded.job.pickJobNumber} · pick items ({expanded.items.length})
             </h3>
             <table className="tbl">
               <thead>
@@ -79,7 +87,7 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
                   <th>#</th>
                   <th>Tag number</th>
                   <th>Stock number</th>
-                  <th>Bin</th>
+                  <th>Location</th>
                   <th>Status</th>
                   <th className="num">Planned</th>
                   <th className="num">Picked</th>
@@ -89,13 +97,13 @@ export function PickJobsTableView({ warehouseCode }: { warehouseCode: WarehouseC
               </thead>
               <tbody>
                 {expanded.items.map((item) => {
-                  const bin = item.actualWarehouseSpace ?? item.suggestedWarehouseSpace;
+                  const targetSpace = item.actualWarehouseSpace ?? item.suggestedWarehouseSpace;
                   return (
-                    <tr key={item.id} className="is-click" onClick={() => bin && store.selectBin(bin.id, { fly: true })}>
+                    <tr key={item.id} className="is-click" onClick={() => targetSpace && store.selectLevel(targetSpace.id, { fly: true })}>
                       <td>{item.lineNumber}</td>
                       <td className="mono">{item.tagNumber}</td>
                       <td className="mono">{item.materialItem.stockNumber}</td>
-                      <td className="mono">{bin?.code}</td>
+                      <td className="mono">{targetSpace?.code}</td>
                       <td>
                         <Badge tone={pickStatusTone(item.pickItemStatus)}>{PICK_ITEM_STATUS_LABEL[item.pickItemStatus]}</Badge>
                       </td>

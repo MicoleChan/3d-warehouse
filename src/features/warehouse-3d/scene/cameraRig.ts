@@ -4,6 +4,9 @@ import * as THREE from 'three';
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+/** Four canonical isometric viewing azimuths matching N/S/E/W rack aisles. */
+export const SNAP_AZIMUTHS = [0.58, -0.58, -Math.PI + 0.58, Math.PI - 0.58] as const;
+
 export interface RigState {
   x: number;
   z: number;
@@ -40,16 +43,16 @@ interface FlyTween {
 }
 
 /**
- * Orthographic isometric rig: pan (left drag / one finger), orbit (right drag / two-finger twist),
- * zoom-to-cursor (wheel / pinch), damping, limits, fly-to tweens and a screen-space safe area.
- * All DOM listeners are registered with one AbortController so `dispose()` removes them reliably.
+ * Orthographic isometric rig: pan (left drag / one finger), zoom-to-cursor (wheel / pinch),
+ * damping, limits, fly-to tweens, fixed isometric quadrant snapping and a screen-space safe area.
+ * Free mouse-drag orbit rotation is disabled so the canvas always stays cleanly oriented.
  */
 export class CameraRig {
   /** half frustum height at zoom 1 (world units) */
   readonly baseHalfHeight = 40;
   minZoom: number;
   maxZoom: number;
-  state: RigState = { x: 0, z: 0, az: 0.62, el: 0.66, zoom: 1 };
+  state: RigState = { x: 0, z: 0, az: SNAP_AZIMUTHS[0], el: 0.62, zoom: 1 };
   goal: RigState = { ...this.state };
   limits: RigLimits = { x0: -80, x1: 80, z0: -60, z1: 60 };
   enabled = true;
@@ -65,24 +68,45 @@ export class CameraRig {
   private pinch: { dist: number; cx: number; cy: number; angle: number } | null = null;
   private readonly raycaster = new THREE.Raycaster();
   private readonly abort = new AbortController();
+  private readonly onActivity?: () => void;
 
   constructor(
     private readonly camera: THREE.OrthographicCamera,
     private readonly dom: HTMLElement,
-    options: { minZoom?: number; maxZoom?: number } = {},
+    options: { minZoom?: number; maxZoom?: number; onActivity?: () => void } = {},
   ) {
     this.minZoom = options.minZoom ?? 0.5;
     this.maxZoom = options.maxZoom ?? 8;
+    this.onActivity = options.onActivity;
     this.bind();
   }
 
   setSize(width: number, height: number): void {
-    this.viewportWidth = width || 1;
-    this.viewportHeight = height || 1;
+    const nextWidth = width || 1;
+    const nextHeight = height || 1;
+    if (nextWidth === this.viewportWidth && nextHeight === this.viewportHeight) return;
+    this.viewportWidth = nextWidth;
+    this.viewportHeight = nextHeight;
+    this.onActivity?.();
   }
   setSafeArea(safe: Partial<SafeArea>, instant = false): void {
-    this.safeGoal = { ...this.safeGoal, ...safe };
-    if (instant) this.safe = { ...this.safeGoal };
+    const nextGoal = { ...this.safeGoal, ...safe };
+    const goalChanged =
+      nextGoal.l !== this.safeGoal.l ||
+      nextGoal.r !== this.safeGoal.r ||
+      nextGoal.t !== this.safeGoal.t ||
+      nextGoal.b !== this.safeGoal.b;
+    this.safeGoal = nextGoal;
+    let instantChanged = false;
+    if (instant) {
+      instantChanged =
+        this.safe.l !== nextGoal.l ||
+        this.safe.r !== nextGoal.r ||
+        this.safe.t !== nextGoal.t ||
+        this.safe.b !== nextGoal.b;
+      this.safe = { ...this.safeGoal };
+    }
+    if (goalChanged || instantChanged) this.onActivity?.();
   }
   private worldPerPixel(zoom = this.state.zoom): number {
     return (2 * this.baseHalfHeight) / (zoom * this.viewportHeight);
@@ -131,17 +155,31 @@ export class CameraRig {
       this.state = { ...to };
       this.goal = { ...to };
       this.tween = null;
+      this.onActivity?.();
       return Promise.resolve();
     }
     return new Promise((resolve) => {
       this.tween?.resolve();
       this.tween = { from: { ...this.state }, to, t: 0, duration, resolve };
+      this.onActivity?.();
     });
   }
 
-  update(dt: number): void {
+  update(dt: number): { changed: boolean; active: boolean } {
+    let changed = false;
+    let active = false;
     const safeBlend = 1 - Math.exp(-dt * 6);
-    for (const key of ['l', 'r', 't', 'b'] as const) this.safe[key] += (this.safeGoal[key] - this.safe[key]) * safeBlend;
+    for (const key of ['l', 'r', 't', 'b'] as const) {
+      const diff = this.safeGoal[key] - this.safe[key];
+      if (Math.abs(diff) > 0.05) {
+        this.safe[key] += diff * safeBlend;
+        changed = true;
+        active = true;
+      } else if (this.safe[key] !== this.safeGoal[key]) {
+        this.safe[key] = this.safeGoal[key];
+        changed = true;
+      }
+    }
     if (this.tween) {
       const tween = this.tween;
       tween.t += dt / tween.duration;
@@ -149,15 +187,31 @@ export class CameraRig {
       for (const key of ['x', 'z', 'az', 'el'] as const) this.state[key] = tween.from[key] + (tween.to[key] - tween.from[key]) * k;
       this.state.zoom = Math.exp(Math.log(tween.from.zoom) + (Math.log(tween.to.zoom) - Math.log(tween.from.zoom)) * k);
       this.goal = { ...this.state };
+      changed = true;
       if (tween.t >= 1) {
+        this.state = { ...tween.to };
+        this.goal = { ...tween.to };
         this.tween = null;
         tween.resolve();
+      } else {
+        active = true;
       }
     } else {
       const blend = 1 - Math.exp(-dt * 14);
-      for (const key of ['x', 'z', 'az', 'el', 'zoom'] as const) this.state[key] += (this.goal[key] - this.state[key]) * blend;
+      for (const key of ['x', 'z', 'az', 'el', 'zoom'] as const) {
+        const diff = this.goal[key] - this.state[key];
+        if (Math.abs(diff) > 1e-4) {
+          this.state[key] += diff * blend;
+          changed = true;
+          active = true;
+        } else if (this.state[key] !== this.goal[key]) {
+          this.state[key] = this.goal[key];
+          changed = true;
+        }
+      }
     }
     this.apply();
+    return { changed, active };
   }
 
   private apply(): void {
@@ -211,6 +265,7 @@ export class CameraRig {
     this.goal.x += -right.x * dx * wpp + (forward.x * dy * wpp) / Math.sin(this.goal.el);
     this.goal.z += -right.z * dx * wpp + (forward.z * dy * wpp) / Math.sin(this.goal.el);
     this.clampGoal();
+    this.onActivity?.();
   }
   zoomBy(factor: number, clientX?: number, clientY?: number): void {
     const before = clientX !== undefined && clientY !== undefined ? this.groundPoint(clientX, clientY) : null;
@@ -222,11 +277,13 @@ export class CameraRig {
       this.goal.z += (before.z - this.state.z) * k;
     }
     this.clampGoal();
+    this.onActivity?.();
   }
   rotate(deltaAzimuth: number, deltaElevation = 0): void {
     this.goal.az += deltaAzimuth;
     this.goal.el += deltaElevation;
     this.clampGoal();
+    this.onActivity?.();
   }
 
   private bind(): void {
@@ -268,17 +325,12 @@ export class CameraRig {
         if (this.dragDistance < 4) return;
         this.interrupt();
         if (this.pointers.size === 1) {
-          if (pointer.button === 2 || pointer.button === 1 || pointer.modified) this.rotate(-dx * 0.006, dy * 0.004);
-          else this.pan(dx, dy);
+          if (pointer.button === 0 && !pointer.modified) this.pan(dx, dy);
         } else if (this.pointers.size === 2 && this.pinch) {
           const now = this.measurePinch();
           const previous = this.pinch;
           this.zoomBy(now.dist / previous.dist, now.cx, now.cy);
           this.pan(now.cx - previous.cx, now.cy - previous.cy);
-          let deltaAngle = now.angle - previous.angle;
-          if (deltaAngle > Math.PI) deltaAngle -= 2 * Math.PI;
-          if (deltaAngle < -Math.PI) deltaAngle += 2 * Math.PI;
-          this.rotate(deltaAngle, 0);
           this.pinch = now;
         }
       },

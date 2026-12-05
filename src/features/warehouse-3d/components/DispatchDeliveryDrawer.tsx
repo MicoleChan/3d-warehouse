@@ -4,8 +4,8 @@ import type { ReactElement } from 'react';
 import { warehouseDataset } from '../domain/dataset';
 import { formatDateTime, formatQuantity, humanize, QUALITY_GRADE_LABEL } from '../domain/warehouseAnalytics';
 import { useWarehouseStoreInstance } from '../domain/warehouseStore';
-import { Badge, DrawerShell, Field, gradeTone } from './BinDetailDrawer';
-import type { BadgeTone } from './BinDetailDrawer';
+import { Badge, DrawerShell, Field, gradeTone } from './LevelDetailDrawer';
+import type { BadgeTone } from './LevelDetailDrawer';
 
 export const activityTone = (status: string): BadgeTone =>
   status === 'VERIFIED' || status === 'COMPLETED' || status === 'HANDED_OVER' ? 'ok' : status === 'CANCELLED' || status === 'EXCEPTION' ? 'crit' : status === 'DRAFT' || status === 'PLANNED' || status === 'PENDING_PICKUP' ? 'neutral' : 'info';
@@ -19,7 +19,7 @@ export function DispatchDeliveryDrawer({ dispatchId, deliveryId }: { dispatchId:
   if (dispatchView) {
     const { dispatch, items, handovers, warehouseCode } = dispatchView;
     return (
-      <DrawerShell eyebrow={`Stage 4 · ${warehouseCode ?? 'Warehouse'} dispatch`} title={dispatch.warehouseDispatchNumber} onClose={() => store.openDispatch(null)}>
+      <DrawerShell eyebrow={`${warehouseCode ?? 'Warehouse'} dispatch`} title={dispatch.warehouseDispatchNumber} onClose={() => store.openDispatch(null)}>
         <div className="drawer-section">
           <div className="field-grid">
             <Field label="Mode" value={humanize(dispatch.dispatchMode)} />
@@ -32,9 +32,9 @@ export function DispatchDeliveryDrawer({ dispatchId, deliveryId }: { dispatchId:
           <p className="muted small">{dispatch.receivingStorageLocation.name} · {dispatch.remark}</p>
         </div>
         <div className="drawer-section">
-          <h3>Lines ({items.length})</h3>
+          <h3>Items ({items.length})</h3>
           {items.map((item) => (
-            <button type="button" className="card-row card-link" key={item.id} onClick={() => item.sourceWarehouse && store.selectBin(item.sourceWarehouse.id, { fly: true })}>
+            <button type="button" className="card-row card-link" key={item.id} onClick={() => item.sourceWarehouse && store.selectLevel(item.sourceWarehouse.id, { fly: true })}>
               <div className="card-row-head">
                 <b className="mono">{item.materialItem.stockNumber}</b>
                 <Badge tone={gradeTone(item.qualityGrade)}>{QUALITY_GRADE_LABEL[item.qualityGrade]}</Badge>
@@ -89,7 +89,7 @@ export function DispatchDeliveryDrawer({ dispatchId, deliveryId }: { dispatchId:
   if (deliveryView) {
     const { delivery, handovers } = deliveryView;
     return (
-      <DrawerShell eyebrow="Stage 5 · Internal delivery" title={delivery.internalDeliveryNumber} onClose={() => store.openDelivery(null)}>
+      <DrawerShell eyebrow="Internal delivery" title={delivery.internalDeliveryNumber} onClose={() => store.openDelivery(null)}>
         <div className="drawer-section">
           <div className="field-grid">
             <Field label="Mode" value={humanize(delivery.deliveryMode)} />

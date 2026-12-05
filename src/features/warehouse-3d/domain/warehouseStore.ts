@@ -13,11 +13,10 @@ export interface InventoryFilters {
 
 export type CameraCommand =
   | { seq: number; kind: 'home' }
-  | { seq: number; kind: 'bin'; spaceId: string }
+  | { seq: number; kind: 'level'; spaceId: string }
   | { seq: number; kind: 'route' }
-  | { seq: number; kind: 'spot'; name: 'main' | 'wing' | 'annex' | 'gate' | 'solar' }
   | { seq: number; kind: 'zoom'; factor: number }
-  | { seq: number; kind: 'rotate'; delta: number };
+  | { seq: number; kind: 'snapRotate'; step: -1 | 1 | 2 };
 
 type DistributiveOmit<T, K extends keyof never> = T extends unknown ? Omit<T, K> : never;
 
@@ -38,7 +37,7 @@ export interface WarehouseState {
 }
 
 const initialState: WarehouseState = {
-  sceneTarget: 'W05',
+  sceneTarget: 'FACTORY',
   viewMode: 'scene',
   heatMode: 'stock',
   activeTool: 'inspect',
@@ -92,7 +91,10 @@ export class WarehouseStore {
     this.setState({ heatMode });
   }
   setTool(activeTool: ActiveTool) {
-    this.setState({ activeTool });
+    this.setState({
+      activeTool,
+      ...(activeTool === 'inspect' ? { activePickJobId: null } : { selectedSpaceId: null }),
+    });
   }
   setRouteStrategy(routeStrategy: RouteStrategy) {
     this.setState({ routeStrategy });
@@ -103,19 +105,39 @@ export class WarehouseStore {
   openSearch(open: boolean) {
     this.setState({ searchOpen: open });
   }
-  selectBin(spaceId: string | null, options: { fly?: boolean } = {}) {
+  selectLevel(spaceId: string | null, options: { fly?: boolean } = {}) {
     if (spaceId) {
       const code = warehouseDataset.warehouseCodeBySpaceId.get(spaceId);
       const target = code && code !== this.state.sceneTarget ? code : this.state.sceneTarget;
       const switching = target !== this.state.sceneTarget;
-      this.setState({ selectedSpaceId: spaceId, sceneTarget: target, viewMode: 'scene' });
+      this.setState({
+        selectedSpaceId: spaceId,
+        activePickJobId: null,
+        activeTool: 'inspect',
+        selectedDispatchId: null,
+        selectedDeliveryId: null,
+        sceneTarget: target,
+        viewMode: 'scene',
+      });
       if (options.fly) {
         // let the scene rebuild first when the warehouse changes
-        this.command({ kind: 'bin', spaceId });
+        this.command({ kind: 'level', spaceId });
       } else if (switching) this.command({ kind: 'home' });
     } else {
       this.setState({ selectedSpaceId: null });
     }
+  }
+  focusLevel(spaceId: string) {
+    this.command({ kind: 'level', spaceId });
+  }
+  closeDrawer() {
+    this.setState({
+      selectedSpaceId: null,
+      activePickJobId: null,
+      activeTool: 'inspect',
+      selectedDispatchId: null,
+      selectedDeliveryId: null,
+    });
   }
   openPickJob(pickJobId: string | null, options: { switchToScene?: boolean } = {}) {
     if (!pickJobId) {
@@ -160,7 +182,7 @@ export class WarehouseStore {
       return;
     }
     if (entry.spaceId) {
-      this.selectBin(entry.spaceId, { fly: true });
+      this.selectLevel(entry.spaceId, { fly: true });
       return;
     }
     this.setState({ viewMode: 'inventory', filters: { ...this.state.filters, query: entry.title } });
@@ -168,17 +190,14 @@ export class WarehouseStore {
   requestHome() {
     this.command({ kind: 'home' });
   }
-  requestSpot(name: 'main' | 'wing' | 'annex' | 'gate' | 'solar') {
-    this.command({ kind: 'spot', name });
-  }
   requestRoute() {
     this.command({ kind: 'route' });
   }
   requestZoom(factor: number) {
     this.command({ kind: 'zoom', factor });
   }
-  requestRotate(delta: number) {
-    this.command({ kind: 'rotate', delta });
+  requestSnapRotate(step: -1 | 1 | 2) {
+    this.command({ kind: 'snapRotate', step });
   }
 }
 

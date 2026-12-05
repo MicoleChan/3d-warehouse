@@ -163,7 +163,7 @@ export class WarehouseAgents {
     const blobTexture = createBlobTexture(64);
     this.blobMaterial = new THREE.MeshBasicMaterial({ map: blobTexture, color: '#5a6b8c', transparent: true, opacity: 0.4, depthWrite: false });
     this.disposables.push(this.material, this.blobGeometry, this.blobMaterial, blobTexture);
-    this.stockedPoints = layout.bins.map((bin) => ({ x: bin.cx, z: bin.cz }));
+    this.stockedPoints = layout.levels.map((level) => ({ x: level.cx, z: level.cz }));
     parent.add(this.group);
   }
 

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEARCH_KIND_LABEL, searchEntries } from '../domain/warehouseAnalytics';
 import { useWarehouseState, useWarehouseStoreInstance } from '../domain/warehouseStore';
 
-/** Cmd/Ctrl+K (or `/`) palette searching bins, materials, lots, pick jobs, tags, dispatches, deliveries and batches. */
+/** Cmd/Ctrl+K (or `/`) palette searching levels, materials, lots, pick jobs, tags, dispatches, deliveries and batches. */
 export function SearchPalette(): ReactElement | null {
   const store = useWarehouseStoreInstance();
   const open = useWarehouseState((state) => state.searchOpen);
@@ -33,7 +33,7 @@ export function SearchPalette(): ReactElement | null {
           autoFocus
           className="palette-input"
           value={query}
-          placeholder="Bin code, stock number, lot, PKJ-…, TAG-…, WD-…, IDV-…, batch"
+          placeholder="Level code, stock number, lot, PKJ-…, TAG-…, WD-…, IDV-…, batch"
           onChange={(event) => {
             setQuery(event.target.value);
             setCursor(0);

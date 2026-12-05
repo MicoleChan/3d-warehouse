@@ -21,17 +21,6 @@ export const FACTORY_FOOTPRINTS = {
   gate: { x0: -23.2, x1: -14.8, z: 25.5 },
 };
 
-// Camera spots the UI can fly to (box in plan + height, azimuth, elevation).
-export const CAMPUS_SPOTS = {
-  main: { box: [-20, -24, 34, -5, 11], az: 0.5, el: 0.78, pad: 1.2 },
-  wing: { box: [11, -5, 34, 17.2, 13], az: 0.62, el: 0.78, pad: 1.25 },
-  annex: { box: [-41, 8, -25, 23, 8], az: 0.55, el: 0.8, pad: 1.45 },
-  gate: { box: [-25, 18, -7, 27, 5], az: 0.18, el: 0.62, pad: 1.5 },
-  solar: { box: [-18, -24, 32, -9, 12], az: 0.25, el: 1.0, pad: 1.18 },
-};
-// "Gate view": low and from the south, looking in through the gate at the main complex.
-export const CAMPUS_GATE_VIEW = { box: [-30, -8, 6, 27, 13], az: 0.14, el: 0.46, pad: 1.25 };
-
 // ---------- small helpers ----------
 const createCanvas = (width: number, height: number): [HTMLCanvasElement, CanvasRenderingContext2D] => {
   const canvas = document.createElement('canvas');
@@ -177,7 +166,6 @@ export function buildFactory({ anisotropy = 4, mobile = false }: { anisotropy?: 
     new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95, metalness: 0 }));
   ground.receiveShadow = true;
   const outer = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2).translate(0, -0.06, 0), new THREE.MeshStandardMaterial({ color: '#e9eff8', roughness: 1 }));
-  outer.receiveShadow = true;
   group.add(outer, ground);
 
   // soft green hills behind the plant
@@ -218,8 +206,9 @@ export function buildFactory({ anisotropy = 4, mobile = false }: { anisotropy?: 
     const geo = new THREE.BoxGeometry(w, h, d);
     const sx = facade(kind, Math.max(1, Math.round(d / bay)), floors), sz = facade(kind, Math.max(1, Math.round(w / bay)), floors);
     const mesh = new THREE.Mesh(geo, [sx, sx, roofMat(roof), roofMat('#aab4c4'), sz, sz]);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     mesh.position.set((x0 + x1) / 2, y0 + h / 2, (z0 + z1) / 2);
-    mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
     return y0 + h;
   }
@@ -261,7 +250,9 @@ export function buildFactory({ anisotropy = 4, mobile = false }: { anisotropy?: 
       const zc = z0 + dh / 2 + r * (dh + gap);
       const yc = roofY + 0.55 + (depth / 2) * sinT;
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, depth), [frameMat, frameMat, pv, frameMat, frameMat, frameMat]);
-      m.position.set((x0 + x1) / 2, yc, zc); m.rotation.x = tilt; m.castShadow = true; m.receiveShadow = true;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      m.position.set((x0 + x1) / 2, yc, zc); m.rotation.x = tilt;
       group.add(m);
       const hn = yc + (depth / 2) * sinT, hs = yc - (depth / 2) * sinT, dz = dh / 2;
       for (let k = 0; k < legs; k++) {
@@ -324,7 +315,8 @@ export function buildFactory({ anisotropy = 4, mobile = false }: { anisotropy?: 
 
   // --- merged details mesh ---
   const detail = new THREE.Mesh(merge(P), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0.03 }));
-  detail.castShadow = true; detail.receiveShadow = true;
+  detail.castShadow = true;
+  detail.receiveShadow = true;
   group.add(detail);
 
   // --- neighbouring blocks (context, flatter colours) ---

@@ -1,7 +1,7 @@
 'use client';
 
 import * as THREE from 'three';
-import type { BinSlot } from '../domain/warehouseLayout';
+import type { RackBlock, RackLevel } from '../domain/warehouseLayout';
 import type { Point2 } from '../domain/warehouseAnalytics';
 import { disposeObject } from './rackBuilder';
 
@@ -9,15 +9,16 @@ const RIBBON_VERTEX = `
 attribute float aDist; attribute float aSide;
 varying float vDist; varying float vSide;
 void main() { vDist = aDist; vSide = aSide; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+
 const RIBBON_FRAGMENT = `
-uniform vec3 uColor; uniform float uTime; uniform float uProgress; uniform float uLen; uniform float uOpacity; uniform float uDash; uniform float uHead; uniform float uSpeed;
+uniform vec3 uColor; uniform float uTime; uniform float uProgress; uniform float uLen; uniform float uOpacity; uniform float uDash; uniform float uHead; uniform float uSpeed; uniform float uGlowScale;
 varying float vDist; varying float vSide;
 void main() {
   float reveal = uProgress * uLen;
   if (vDist > reveal) discard;
   float s = abs(vSide);
   float core = 1.0 - smoothstep(0.12, 0.34, s);
-  float glow = pow(1.0 - s, 2.2) * 0.5;
+  float glow = pow(1.0 - s, 2.2) * 0.5 * uGlowScale;
   float chev = fract((vDist - uTime * uSpeed) / 2.6 - s * 0.35);
   float flow = 0.62 + 0.38 * smoothstep(0.55, 0.9, chev) * (1.0 - smoothstep(0.9, 1.0, chev));
   float dash = uDash > 0.5 ? step(0.45, fract(vDist / 1.4)) : 1.0;
@@ -26,40 +27,46 @@ void main() {
   vec3 c = mix(uColor, vec3(1.0), core * 0.12 + head * 0.25);
   gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
 }`;
-const BEAM_VERTEX = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const BEAM_FRAGMENT = `
-uniform vec3 uColor; uniform float uTime; uniform float uOpacity; varying vec2 vUv;
-void main() {
-  float edge = 1.0 - abs(vUv.x - 0.5) * 2.0;
-  float fall = pow(1.0 - vUv.y, 1.6);
-  float shimmer = 0.85 + 0.15 * sin(vUv.y * 40.0 - uTime * 6.0);
-  float a = pow(edge, 1.8) * fall * shimmer * uOpacity;
-  gl_FragColor = vec4(mix(uColor, vec3(1.0), pow(edge, 6.0) * 0.25), a * 0.7);
-}`;
 
-function chaikin(points: Point2[], iterations = 2): Point2[] {
-  let current = points;
-  for (let pass = 0; pass < iterations; pass++) {
-    if (current.length < 3) return current;
-    const next: Point2[] = [current[0]];
-    for (let index = 0; index < current.length - 1; index++) {
-      const a = current[index];
-      const b = current[index + 1];
-      next.push({ x: a.x * 0.75 + b.x * 0.25, z: a.z * 0.75 + b.z * 0.25 }, { x: a.x * 0.25 + b.x * 0.75, z: a.z * 0.25 + b.z * 0.75 });
-    }
-    next.push(current[current.length - 1]);
-    current = next;
-  }
-  return current;
-}
 const dedupe = (points: Point2[]) => {
   const out: Point2[] = [];
   for (const point of points) {
     const last = out[out.length - 1];
-    if (!last || Math.hypot(last.x - point.x, last.z - point.z) > 0.05) out.push(point);
+    if (!last || Math.hypot(last.x - point.x, last.z - point.z) > 0.04) out.push(point);
   }
   return out;
 };
+
+/** Small fixed-radius corner fillets so orthogonal aisle paths turn smoothly without cutting through racks. */
+function roundCorners(points: Point2[], radius = 0.35, segments = 4): Point2[] {
+  const clean = dedupe(points);
+  if (clean.length < 3) return clean;
+  const out: Point2[] = [clean[0]];
+  for (let i = 1; i < clean.length - 1; i++) {
+    const a = clean[i - 1];
+    const b = clean[i];
+    const c = clean[i + 1];
+    const len1 = Math.hypot(a.x - b.x, a.z - b.z);
+    const len2 = Math.hypot(c.x - b.x, c.z - b.z);
+    const r = Math.min(radius, len1 * 0.42, len2 * 0.42);
+    if (r < 0.05) {
+      out.push(b);
+      continue;
+    }
+    const p0 = { x: b.x + ((a.x - b.x) / len1) * r, z: b.z + ((a.z - b.z) / len1) * r };
+    const p2 = { x: b.x + ((c.x - b.x) / len2) * r, z: b.z + ((c.z - b.z) / len2) * r };
+    for (let s = 0; s <= segments; s++) {
+      const t = s / segments;
+      const u = 1 - t;
+      out.push({
+        x: u * u * p0.x + 2 * u * t * b.x + t * t * p2.x,
+        z: u * u * p0.z + 2 * u * t * b.z + t * t * p2.z,
+      });
+    }
+  }
+  out.push(clean[clean.length - 1]);
+  return dedupe(out);
+}
 
 export interface RibbonOptions {
   color?: string;
@@ -68,18 +75,19 @@ export interface RibbonOptions {
   dash?: boolean;
   opacity?: number;
   speed?: number;
-  smooth?: number;
 }
 
-/** A glowing, animated route ribbon lying on the aisle graph (no picker character required). */
+/** A glowing, animated route ribbon lying along the aisle graph with occluded-segment X-ray rendering. */
 export class Ribbon {
+  readonly group = new THREE.Group();
   readonly mesh: THREE.Mesh;
+  private readonly occludedMesh: THREE.Mesh;
   readonly length: number;
   readonly uniforms: Record<string, THREE.IUniform>;
 
   constructor(points: Point2[], options: RibbonOptions = {}) {
-    const { color = '#2f7cf6', width = 0.45, y = 0.08, dash = false, opacity = 1, speed = 5, smooth = 2 } = options;
-    const smoothed = chaikin(dedupe(points), smooth);
+    const { color = '#2f7cf6', width = 0.42, y = 0.08, dash = false, opacity = 1, speed = 5 } = options;
+    const smoothed = roundCorners(points, 0.35, 4);
     const positions: number[] = [];
     const distances: number[] = [];
     const sides: number[] = [];
@@ -110,104 +118,241 @@ export class Ribbon {
     geometry.setAttribute('aDist', new THREE.Float32BufferAttribute(distances, 1));
     geometry.setAttribute('aSide', new THREE.Float32BufferAttribute(sides, 1));
     geometry.setIndex(indices);
+
+    const sharedTime = { value: 0 };
+    const sharedProgress = { value: 0 };
+    const sharedLen = { value: accumulated };
+    const sharedHead = { value: 0.9 };
+    const sharedSpeed = { value: speed };
+    const dashValue = dash ? 1 : 0;
+
     this.uniforms = {
       uColor: { value: new THREE.Color(color) },
-      uTime: { value: 0 },
-      uProgress: { value: 0 },
-      uLen: { value: accumulated },
+      uTime: sharedTime,
+      uProgress: sharedProgress,
+      uLen: sharedLen,
       uOpacity: { value: opacity },
-      uDash: { value: dash ? 1 : 0 },
-      uHead: { value: 0.9 },
-      uSpeed: { value: speed },
+      uDash: { value: dashValue },
+      uHead: sharedHead,
+      uSpeed: sharedSpeed,
+      uGlowScale: { value: 1 },
     };
+
+    const occludedUniforms: Record<string, THREE.IUniform> = {
+      uColor: { value: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.28) },
+      uTime: sharedTime,
+      uProgress: sharedProgress,
+      uLen: sharedLen,
+      uOpacity: { value: opacity * 0.28 },
+      uDash: { value: dashValue },
+      uHead: sharedHead,
+      uSpeed: sharedSpeed,
+      uGlowScale: { value: 0.35 },
+    };
+
+    this.occludedMesh = new THREE.Mesh(
+      geometry,
+      new THREE.ShaderMaterial({
+        vertexShader: RIBBON_VERTEX,
+        fragmentShader: RIBBON_FRAGMENT,
+        uniforms: occludedUniforms,
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        depthFunc: THREE.GreaterDepth,
+        side: THREE.DoubleSide,
+      }),
+    );
+    this.occludedMesh.renderOrder = 20;
+    this.occludedMesh.frustumCulled = false;
+
     this.mesh = new THREE.Mesh(
       geometry,
-      new THREE.ShaderMaterial({ vertexShader: RIBBON_VERTEX, fragmentShader: RIBBON_FRAGMENT, uniforms: this.uniforms, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }),
+      new THREE.ShaderMaterial({
+        vertexShader: RIBBON_VERTEX,
+        fragmentShader: RIBBON_FRAGMENT,
+        uniforms: this.uniforms,
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        depthFunc: THREE.LessEqualDepth,
+        side: THREE.DoubleSide,
+      }),
     );
-    this.mesh.renderOrder = 20;
+    this.mesh.renderOrder = 21;
     this.mesh.frustumCulled = false;
+
+    this.group.add(this.occludedMesh, this.mesh);
   }
+
   setProgress(progress: number) {
     this.uniforms.uProgress.value = progress;
+  }
+
+  dispose(): void {
+    this.mesh.geometry.dispose();
+    (this.mesh.material as THREE.Material).dispose();
+    (this.occludedMesh.material as THREE.Material).dispose();
   }
 }
 
 function createPinTexture(label: string, color: string): THREE.CanvasTexture {
-  const size = 128;
+  const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
   const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+  const cx = size / 2;
+  const cy = size / 2 - 20;
+  const radius = 84;
+
+  context.save();
+  context.shadowColor = 'rgba(15, 23, 42, 0.22)';
+  context.shadowBlur = 14;
+  context.shadowOffsetY = 6;
+
+  // Tail triangle + body circle drawn together for crisp silhouette and soft drop shadow
   context.beginPath();
-  context.arc(size / 2, size / 2 - 8, 46, 0, Math.PI * 2);
+  context.arc(cx, cy, radius, 0, Math.PI * 2);
   context.fillStyle = color;
   context.fill();
-  context.lineWidth = 7;
+
+  context.beginPath();
+  context.moveTo(cx - 28, cy + radius - 14);
+  context.lineTo(cx, size - 14);
+  context.lineTo(cx + 28, cy + radius - 14);
+  context.closePath();
+  context.fill();
+  context.restore();
+
+  context.beginPath();
+  context.arc(cx, cy, radius - 3, 0, Math.PI * 2);
+  context.lineWidth = 10;
   context.strokeStyle = '#ffffff';
   context.stroke();
-  context.beginPath();
-  context.moveTo(size / 2 - 14, size / 2 + 34);
-  context.lineTo(size / 2, size - 6);
-  context.lineTo(size / 2 + 14, size / 2 + 34);
-  context.fillStyle = color;
-  context.fill();
+
   context.fillStyle = '#ffffff';
-  context.font = '800 54px "Sofia Sans Variable", system-ui, sans-serif';
+  context.font = '800 96px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.fillText(label, size / 2, size / 2 - 6);
+  context.fillText(label, cx, cy + 3);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
 
 export interface RouteStopMarker {
-  x: number;
-  z: number;
-  /** y of the pin tip (top of the rack / bin) */
-  y: number;
+  pinX: number;
+  pinZ: number;
+  pinY: number;
   label: string;
   color?: string;
 }
 
-interface PulseRing {
-  mesh: THREE.Mesh;
-  t: number;
-  duration: number;
-  size: number;
+export type EffectsActivity = 'idle' | 'ambient' | 'active';
+export interface EffectsUpdateResult {
+  changed: boolean;
+  activity: EffectsActivity;
 }
 
-/** Hover/selection boxes, the "rack light" beam, pulse rings, route ribbons and numbered stop pins. */
+function formatSelectionPillLabel(code: string): string {
+  const parts = code.split('.');
+  return parts.length >= 2 ? `${parts[parts.length - 2]} · ${parts[parts.length - 1]}` : code;
+}
+
+function createSelectionPillTexture(label: string): { texture: THREE.CanvasTexture; aspect: number } {
+  const height = 128;
+  const pillH = 92;
+  const topPad = 14;
+  const sideShadowPad = 16;
+  const probe = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
+  const font = '800 54px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  probe.font = font;
+  const textWidth = probe.measureText(label).width;
+  const pillW = Math.ceil(Math.max(pillH * 1.8, textWidth + 64));
+  const width = pillW + sideShadowPad * 2;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+
+  context.save();
+  context.shadowColor = 'rgba(15, 23, 42, 0.24)';
+  context.shadowBlur = 14;
+  context.shadowOffsetY = 5;
+  context.beginPath();
+  context.roundRect(sideShadowPad, topPad, pillW, pillH, pillH / 2);
+  context.fillStyle = '#2f7cf6';
+  context.fill();
+  context.restore();
+
+  context.beginPath();
+  context.roundRect(sideShadowPad, topPad, pillW, pillH, pillH / 2);
+  context.lineWidth = 6;
+  context.strokeStyle = '#ffffff';
+  context.stroke();
+
+  context.font = font;
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, width / 2, topPad + pillH / 2 + 2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return { texture, aspect: width / height };
+}
+
+/**
+ * Hover/selection boxes, parent rack frame highlight, overhead selection pill + vertical stem,
+ * aisle route ribbons and numbered stop pins.
+ */
 export class VisualEffects {
   readonly group = new THREE.Group();
   private readonly hoverEdges: THREE.LineSegments;
   private readonly selectEdges: THREE.LineSegments;
+  private readonly rackEdges: THREE.LineSegments;
   private readonly hoverFill: THREE.Mesh;
   private readonly selectFill: THREE.Mesh;
-  private readonly beam = new THREE.Group();
-  private readonly beamUniforms: Record<string, THREE.IUniform>;
+  private readonly selectStem: THREE.Mesh;
+  private readonly selectAnchor: THREE.Mesh;
+  private readonly selectPill: THREE.Sprite;
   private readonly sharedGeometries: THREE.BufferGeometry[] = [];
-  private readonly ringGeometry = new THREE.RingGeometry(0.8, 1, 48).rotateX(-Math.PI / 2);
-  private readonly pulses: PulseRing[] = [];
   private readonly ribbons = new Set<Ribbon>();
   private stopObjects: THREE.Object3D[] = [];
   private time = 0;
-  private beamTime = 0;
   private ribbonProgress = new Map<Ribbon, number>();
+  private selectLabel: string | null = null;
+  private selectPillHeight = 1.02;
+  private selectPillAspect = 2.4;
+  private selectRoofY = 0;
+  private selectStemBottomY = 0;
+  private selectHasRoutes = false;
+  private selectedSpaceId: string | null = null;
+  private selectElapsed = 0;
+  private readonly selectPulseDuration = 2.2;
+  private selectSettled = true;
+  private lastCameraZoom = -1;
 
   constructor(parent: THREE.Object3D) {
     parent.add(this.group);
     const boxGeometry = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
     const edgeGeometry = new THREE.EdgesGeometry(boxGeometry);
-    this.sharedGeometries.push(boxGeometry, edgeGeometry, this.ringGeometry);
-    const makeEdges = (color: string, opacity: number) => {
+    const stemGeometry = new THREE.CylinderGeometry(0.032, 0.032, 1, 8).translate(0, 0.5, 0);
+    const anchorGeometry = new THREE.SphereGeometry(0.095, 16, 12);
+    this.sharedGeometries.push(boxGeometry, edgeGeometry, stemGeometry, anchorGeometry);
+
+    const makeEdges = (color: string, opacity: number, order: number) => {
       const lines = new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthTest: false }));
-      lines.renderOrder = 30;
+      lines.renderOrder = order;
       lines.visible = false;
       this.group.add(lines);
       return lines;
     };
-    this.hoverEdges = makeEdges('#1d4ed8', 0.85);
-    this.selectEdges = makeEdges('#2f7cf6', 1);
+    this.hoverEdges = makeEdges('#1d4ed8', 0.85, 30);
+    this.selectEdges = makeEdges('#2f7cf6', 1, 31);
+    this.rackEdges = makeEdges('#60a5fa', 0.45, 27);
+
     const makeFill = (color: string, opacity: number, order: number, depthTest: boolean) => {
       const mesh = new THREE.Mesh(boxGeometry, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest, depthWrite: false }));
       mesh.renderOrder = order;
@@ -215,141 +360,210 @@ export class VisualEffects {
       this.group.add(mesh);
       return mesh;
     };
-    this.selectFill = makeFill('#2f7cf6', 0.25, 29, false);
+    this.selectFill = makeFill('#2f7cf6', 0.24, 29, false);
     this.hoverFill = makeFill('#3b82f6', 0.1, 28, true);
 
-    this.beamUniforms = { uColor: { value: new THREE.Color('#2f7cf6') }, uTime: { value: 0 }, uOpacity: { value: 0 } };
-    const beamMaterial = new THREE.ShaderMaterial({ vertexShader: BEAM_VERTEX, fragmentShader: BEAM_FRAGMENT, uniforms: this.beamUniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide });
-    const beamGeometry = new THREE.PlaneGeometry(1.6, 18).translate(0, 9, 0);
-    this.sharedGeometries.push(beamGeometry);
-    const planeA = new THREE.Mesh(beamGeometry, beamMaterial);
-    const planeB = new THREE.Mesh(beamGeometry, beamMaterial);
-    planeB.rotation.y = Math.PI / 2;
-    this.beam.add(planeA, planeB);
-    this.beam.visible = false;
-    this.beam.renderOrder = 25;
-    this.group.add(this.beam);
+    this.selectStem = new THREE.Mesh(
+      stemGeometry,
+      new THREE.MeshBasicMaterial({ color: '#2f7cf6', transparent: true, opacity: 0.85, depthTest: true, depthWrite: false }),
+    );
+    this.selectStem.renderOrder = 26;
+    this.selectStem.visible = false;
+
+    this.selectAnchor = new THREE.Mesh(
+      anchorGeometry,
+      new THREE.MeshBasicMaterial({ color: '#2f7cf6', transparent: true, opacity: 0.95, depthTest: true, depthWrite: false }),
+    );
+    this.selectAnchor.renderOrder = 26;
+    this.selectAnchor.visible = false;
+
+    this.selectPill = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, transparent: true }));
+    this.selectPill.center.set(0.5, 0.17);
+    this.selectPill.renderOrder = 42;
+    this.selectPill.visible = false;
+
+    this.group.add(this.selectStem, this.selectAnchor, this.selectPill);
   }
 
-  private fitBox(object: THREE.Object3D, bin: BinSlot, pad: number) {
-    object.position.set(bin.cx, bin.y0 - 0.02, bin.cz);
-    object.scale.set(bin.width + 0.1 + pad, bin.height + pad, bin.depth + 0.1 + pad);
+  private fitBox(object: THREE.Object3D, level: RackLevel, pad: number) {
+    object.position.set(level.cx, level.y0, level.cz);
+    object.scale.set(level.width + 0.08 + pad, Math.max(0.12, level.height) + pad, level.depth + 0.08 + pad);
   }
-  setHover(bin: BinSlot | null): void {
-    this.hoverEdges.visible = this.hoverFill.visible = !!bin;
-    if (bin) {
-      this.fitBox(this.hoverEdges, bin, 0.08);
-      this.fitBox(this.hoverFill, bin, 0.08);
+
+  setHover(level: RackLevel | null): void {
+    this.hoverEdges.visible = this.hoverFill.visible = !!level;
+    if (level) {
+      this.fitBox(this.hoverEdges, level, 0.06);
+      this.fitBox(this.hoverFill, level, 0.06);
     }
   }
-  select(bin: BinSlot | null, withBeam = true): void {
-    this.selectEdges.visible = this.selectFill.visible = !!bin;
-    this.beam.visible = !!bin && withBeam;
-    if (bin) {
-      this.fitBox(this.selectEdges, bin, 0.14);
-      this.fitBox(this.selectFill, bin, 0.14);
-      if (withBeam) {
-        this.beam.position.set(bin.cx, bin.y0 + bin.height, bin.cz);
-        this.beamUniforms.uOpacity.value = 0;
-        this.beamTime = 0;
+
+  select(level: RackLevel | null, rack: RackBlock | null = null, retriggerPulse = false): void {
+    this.selectEdges.visible = this.selectFill.visible = !!level;
+    this.selectStem.visible = this.selectAnchor.visible = this.selectPill.visible = !!level;
+    this.rackEdges.visible = !!rack;
+    this.lastCameraZoom = -1;
+    if (!level) {
+      this.selectedSpaceId = null;
+      this.selectSettled = true;
+      this.selectElapsed = this.selectPulseDuration;
+    } else if (level.spaceId !== this.selectedSpaceId || retriggerPulse) {
+      this.selectedSpaceId = level.spaceId;
+      this.selectElapsed = 0;
+      this.selectSettled = false;
+    }
+    if (level) {
+      this.fitBox(this.selectEdges, level, 0.12);
+      this.fitBox(this.selectFill, level, 0.12);
+
+      const label = formatSelectionPillLabel(level.code);
+      const pillMaterial = this.selectPill.material as THREE.SpriteMaterial;
+      if (label !== this.selectLabel) {
+        pillMaterial.map?.dispose();
+        const { texture, aspect } = createSelectionPillTexture(label);
+        pillMaterial.map = texture;
+        pillMaterial.needsUpdate = true;
+        this.selectLabel = label;
+        this.selectPillAspect = aspect;
       }
-    }
-  }
 
-  pulse(x: number, z: number, options: { color?: string; size?: number; duration?: number; repeat?: number } = {}): void {
-    const { color = '#2f7cf6', size = 5, duration = 1.6, repeat = 1 } = options;
-    for (let index = 0; index < repeat; index++) {
-      const mesh = new THREE.Mesh(this.ringGeometry, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
-      mesh.position.set(x, 0.06, z);
-      mesh.renderOrder = 22;
-      mesh.scale.setScalar(0.01);
-      this.group.add(mesh);
-      this.pulses.push({ mesh, t: -index * duration * 0.45, duration, size });
+      const levelTopY = level.y0 + level.height;
+      const roofY = Math.max(levelTopY, rack ? rack.totalHeight : levelTopY);
+      this.selectStemBottomY = levelTopY;
+      this.selectRoofY = roofY;
+      this.selectHasRoutes = this.stopObjects.length > 0;
+      const initialBaseY = roofY + (this.selectHasRoutes ? 1.8 : 0.78);
+      const stemHeight = Math.max(0.05, initialBaseY - this.selectStemBottomY);
+
+      this.selectStem.position.set(level.cx, this.selectStemBottomY, level.cz);
+      this.selectStem.scale.set(1, stemHeight, 1);
+      this.selectAnchor.position.set(level.cx, roofY + 0.03, level.cz);
+      this.selectPill.position.set(level.cx, initialBaseY, level.cz);
+      this.selectPill.scale.set(this.selectPillHeight * this.selectPillAspect, this.selectPillHeight, 1);
+    }
+    if (rack) {
+      this.rackEdges.position.set(rack.cx, 0.08, rack.cz);
+      this.rackEdges.scale.set(rack.width + 0.12, Math.max(0.2, rack.totalHeight - 0.08), rack.depth + 0.12);
     }
   }
 
   addRibbon(ribbon: Ribbon, animateReveal = true): Ribbon {
     this.ribbons.add(ribbon);
-    this.group.add(ribbon.mesh);
+    this.group.add(ribbon.group);
     this.ribbonProgress.set(ribbon, animateReveal ? 0 : 1);
     ribbon.setProgress(animateReveal ? 0 : 1);
     return ribbon;
   }
+
   clearRibbons(): void {
     for (const ribbon of this.ribbons) {
-      this.group.remove(ribbon.mesh);
-      ribbon.mesh.geometry.dispose();
-      (ribbon.mesh.material as THREE.Material).dispose();
+      this.group.remove(ribbon.group);
+      ribbon.dispose();
     }
     this.ribbons.clear();
     this.ribbonProgress.clear();
   }
 
-  /** Numbered stop pins (floating marker + floor ring) for a pick route. */
+  /** Numbered stop pins floating neatly above each target rack for a pick route. */
   setStops(stops: RouteStopMarker[]): void {
     for (const object of this.stopObjects) disposeObject(object);
     this.stopObjects = [];
     for (const stop of stops) {
       const color = stop.color ?? '#2f7cf6';
-      const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.85, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false }));
-      ring.position.set(stop.x, 0.09, stop.z);
-      ring.renderOrder = 23;
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: createPinTexture(stop.label, color), depthTest: false, transparent: true }));
-      sprite.scale.set(1.5, 1.5, 1);
-      sprite.center.set(0.5, 0.05);
-      sprite.position.set(stop.x, stop.y + 0.35, stop.z);
+      sprite.scale.set(0.92, 0.92, 1);
+      sprite.center.set(0.5, 0.04);
+      sprite.position.set(stop.pinX, stop.pinY + 0.16, stop.pinZ);
       sprite.renderOrder = 40;
-      this.group.add(ring, sprite);
-      this.stopObjects.push(ring, sprite);
+      this.group.add(sprite);
+      this.stopObjects.push(sprite);
     }
   }
+
   clearStops(): void {
     this.setStops([]);
   }
 
-  update(dt: number): void {
+  update(dt: number, cameraZoom = 1): EffectsUpdateResult {
     this.time += dt;
+    let changed = false;
+    let hasRevealingRibbon = false;
     for (const [ribbon, progress] of this.ribbonProgress) {
-      const next = Math.min(1, progress + dt / Math.max(1.2, Math.min(3.5, ribbon.length / 18)));
+      const next = Math.min(1, progress + dt / Math.max(1.0, Math.min(3.0, ribbon.length / 18)));
       this.ribbonProgress.set(ribbon, next);
       ribbon.setProgress(next);
       ribbon.uniforms.uTime.value = this.time;
       ribbon.uniforms.uHead.value = next < 1 ? 0.9 : 0;
+      changed = true;
+      if (next < 1) hasRevealingRibbon = true;
     }
-    this.beamUniforms.uTime.value = this.time;
-    if (this.beam.visible) {
-      this.beamTime += dt;
-      this.beamUniforms.uOpacity.value = Math.min(1, this.beamTime * 1.5) * (0.75 + 0.25 * Math.sin(this.time * 3));
-    }
+
+    let selectionAnimating = false;
     if (this.selectEdges.visible) {
-      const k = 0.55 + 0.45 * Math.sin(this.time * 4.2);
-      (this.selectEdges.material as THREE.LineBasicMaterial).opacity = 0.6 + 0.4 * k;
-      (this.selectFill.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.2 * k;
-    }
-    for (let index = this.pulses.length - 1; index >= 0; index--) {
-      const pulse = this.pulses[index];
-      pulse.t += dt;
-      if (pulse.t < 0) continue;
-      const u = pulse.t / pulse.duration;
-      if (u >= 1) {
-        this.group.remove(pulse.mesh);
-        (pulse.mesh.material as THREE.Material).dispose();
-        this.pulses.splice(index, 1);
-        continue;
+      const zoomChanged = Math.abs(cameraZoom - this.lastCameraZoom) > 1e-4;
+      const isPulsing = !this.selectSettled && this.selectElapsed < this.selectPulseDuration;
+      if (isPulsing) {
+        this.selectElapsed = Math.min(this.selectPulseDuration, this.selectElapsed + dt);
+        const fade = 0.5 * (1 + Math.cos(Math.PI * Math.min(1, this.selectElapsed / this.selectPulseDuration)));
+        const zoomFactor = Math.min(4.8, Math.max(0.85, 2.2 / Math.max(0.22, cameraZoom)));
+        const pillHeight = this.selectPillHeight * zoomFactor;
+        const stemFactor = Math.min(2.6, Math.max(1, zoomFactor));
+        const clearance = (this.selectHasRoutes ? 1.8 : 0.78) * stemFactor;
+        const bob = 0.045 * stemFactor * fade * Math.sin(this.selectElapsed * 3.0);
+        const pillY = this.selectRoofY + clearance + bob;
+        const stemWidth = Math.min(2.4, Math.max(1, stemFactor * 0.75));
+        (this.selectEdges.material as THREE.LineBasicMaterial).opacity =
+          0.95 - 0.22 * fade * (0.5 - 0.5 * Math.sin(this.selectElapsed * 4.5));
+        (this.selectFill.material as THREE.MeshBasicMaterial).opacity =
+          0.22 + 0.1 * fade * Math.sin(this.selectElapsed * 4.5);
+        this.selectPill.position.y = pillY;
+        this.selectPill.scale.set(pillHeight * this.selectPillAspect, pillHeight, 1);
+        this.selectStem.scale.set(stemWidth, Math.max(0.05, pillY - this.selectStemBottomY), stemWidth);
+        this.selectAnchor.scale.setScalar(stemWidth);
+        changed = true;
+        if (this.selectElapsed < this.selectPulseDuration) {
+          selectionAnimating = true;
+        } else {
+          this.selectSettled = true;
+          (this.selectEdges.material as THREE.LineBasicMaterial).opacity = 0.95;
+          (this.selectFill.material as THREE.MeshBasicMaterial).opacity = 0.22;
+          const settledY = this.selectRoofY + clearance;
+          this.selectPill.position.y = settledY;
+          this.selectStem.scale.set(stemWidth, Math.max(0.05, settledY - this.selectStemBottomY), stemWidth);
+        }
+      } else if (zoomChanged) {
+        const zoomFactor = Math.min(4.8, Math.max(0.85, 2.2 / Math.max(0.22, cameraZoom)));
+        const pillHeight = this.selectPillHeight * zoomFactor;
+        const stemFactor = Math.min(2.6, Math.max(1, zoomFactor));
+        const clearance = (this.selectHasRoutes ? 1.8 : 0.78) * stemFactor;
+        const pillY = this.selectRoofY + clearance;
+        const stemWidth = Math.min(2.4, Math.max(1, stemFactor * 0.75));
+        (this.selectEdges.material as THREE.LineBasicMaterial).opacity = 0.95;
+        (this.selectFill.material as THREE.MeshBasicMaterial).opacity = 0.22;
+        this.selectPill.position.y = pillY;
+        this.selectPill.scale.set(pillHeight * this.selectPillAspect, pillHeight, 1);
+        this.selectStem.scale.set(stemWidth, Math.max(0.05, pillY - this.selectStemBottomY), stemWidth);
+        this.selectAnchor.scale.setScalar(stemWidth);
+        changed = true;
       }
-      pulse.mesh.scale.setScalar(0.2 + pulse.size * (1 - Math.pow(1 - u, 3)));
-      (pulse.mesh.material as THREE.MeshBasicMaterial).opacity = (1 - u) * 0.9;
+      this.lastCameraZoom = cameraZoom;
     }
+
+    const activity: EffectsActivity =
+      hasRevealingRibbon || selectionAnimating ? 'active' : this.ribbonProgress.size > 0 ? 'ambient' : 'idle';
+    return { changed, activity };
   }
 
   dispose(): void {
     this.clearRibbons();
     this.clearStops();
-    for (const pulse of this.pulses) (pulse.mesh.material as THREE.Material).dispose();
-    this.pulses.length = 0;
-    for (const object of [this.hoverEdges, this.selectEdges]) (object.material as THREE.Material).dispose();
-    for (const object of [this.hoverFill, this.selectFill]) (object.material as THREE.Material).dispose();
-    ((this.beam.children[0] as THREE.Mesh).material as THREE.Material).dispose();
+    for (const object of [this.hoverEdges, this.selectEdges, this.rackEdges]) (object.material as THREE.Material).dispose();
+    for (const object of [this.hoverFill, this.selectFill, this.selectStem, this.selectAnchor]) {
+      (object.material as THREE.Material).dispose();
+    }
+    const pillMaterial = this.selectPill.material as THREE.SpriteMaterial;
+    pillMaterial.map?.dispose();
+    pillMaterial.dispose();
     for (const geometry of this.sharedGeometries) geometry.dispose();
     this.group.removeFromParent();
   }

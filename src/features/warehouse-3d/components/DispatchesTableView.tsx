@@ -4,9 +4,9 @@ import type { ReactElement } from 'react';
 import { useState } from 'react';
 import { warehouseDataset } from '../domain/dataset';
 import type { WarehouseCode } from '../domain/types';
-import { formatDateTime, humanize } from '../domain/warehouseAnalytics';
+import { formatDateTime, humanize, pluralize } from '../domain/warehouseAnalytics';
 import { useWarehouseState, useWarehouseStoreInstance } from '../domain/warehouseStore';
-import { Badge } from './BinDetailDrawer';
+import { Badge } from './LevelDetailDrawer';
 import { activityTone, DispatchDeliveryDrawer } from './DispatchDeliveryDrawer';
 
 /** Stage 4 warehouse dispatches (`WD-*`) and Stage 5 internal deliveries (`IDV-*`) with a detail drawer. */
@@ -25,9 +25,9 @@ export function DispatchesTableView({ warehouseCode }: { warehouseCode: Warehous
       <section className={`view-panel glass${selectedDispatchId || selectedDeliveryId ? ' has-drawer' : ''}`}>
         <header className="view-head">
           <div>
-            <div className="eyebrow">Stage 4 · Stage 5 · Dispatches &amp; logistics</div>
+            <div className="eyebrow">Dispatches &amp; logistics</div>
             <h2>
-              {warehouseCode ?? 'All warehouses'} · {dispatches.length} dispatches · {deliveries.length} deliveries
+              {warehouseCode ?? 'All warehouses'} · {pluralize(dispatches.length, 'dispatch', 'dispatches')} · {pluralize(deliveries.length, 'delivery', 'deliveries')}
             </h2>
           </div>
           <div className="seg" role="group" aria-label="Table">
@@ -49,7 +49,7 @@ export function DispatchesTableView({ warehouseCode }: { warehouseCode: Warehous
                   <th>Status</th>
                   <th>From</th>
                   <th>To shop floor</th>
-                  <th className="num">Lines</th>
+                  <th className="num">Items</th>
                   <th className="num">Pkg</th>
                   <th>Dispatched</th>
                 </tr>

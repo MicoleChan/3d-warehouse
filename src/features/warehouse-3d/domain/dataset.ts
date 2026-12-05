@@ -9,10 +9,8 @@ import type {
   InternalDelivery,
   InternalDeliveryHandover,
   InventoryLedgerBalance,
-  MaterialCategory,
   MaterialItem,
   ProductionBatch,
-  StorageLocation,
   WarehouseCode,
   WarehouseDispatch,
   WarehouseDispatchItem,
@@ -23,7 +21,7 @@ import type {
 import { WAREHOUSE_CODES } from './types';
 
 // ---------------------------------------------------------------------------------------------
-// Hydration of `$metadata.defaults` (see resources/mock/README.md §2)
+// Hydration of `$metadata.defaults`
 // ---------------------------------------------------------------------------------------------
 interface WarehouseDefaults {
   tenantId: string;
@@ -34,25 +32,18 @@ interface WarehouseDefaults {
 }
 const warehouseDefaults = (warehouseJson as { $metadata: { defaults: WarehouseDefaults } }).$metadata.defaults;
 
-const storageLocations = (warehouseJson.storageLocations as unknown[]).map((location) => ({
-  tenantId: warehouseDefaults.tenantId,
-  createdBy: warehouseDefaults.createdBy,
-  createdAt: warehouseDefaults.createdAt,
-  ...(location as object),
-})) as StorageLocation[];
-
 const warehouseSpaces = (warehouseJson.warehouseSpaces as unknown[]).map((space) => ({
   tenantId: warehouseDefaults.tenantId,
   createdBy: warehouseDefaults.createdBy,
   createdAt: warehouseDefaults.createdAt,
+  isEffective: warehouseDefaults.isEffective,
   storageLocationId: warehouseDefaults.storageLocationId,
   ...(space as object),
-})) as WarehouseSpace[];
+})) as unknown as WarehouseSpace[];
 
 // ---------------------------------------------------------------------------------------------
 // Typed collections
 // ---------------------------------------------------------------------------------------------
-const materialCategories = stockCatalogJson.materialCategories as unknown as MaterialCategory[];
 const materialItems = stockCatalogJson.materialItems as unknown as MaterialItem[];
 const inventoryBalances = inventoryJson.inventoryLedgerBalances as unknown as InventoryLedgerBalance[];
 const pickJobRecords = pickJobsJson.warehousePickJobs as unknown as WarehousePickJob[];
@@ -81,16 +72,13 @@ export interface DeliveryView {
 }
 
 export interface Warehouse3DDataset {
-  storageLocations: StorageLocation[];
   warehouseSpaces: WarehouseSpace[];
   spaceById: Map<string, WarehouseSpace>;
   spaceByCode: Map<string, WarehouseSpace>;
   /** Root warehouse code (`W01`…`W06`) of every warehouse space id. */
   warehouseCodeBySpaceId: Map<string, WarehouseCode>;
-  materialCategories: MaterialCategory[];
   materialItems: MaterialItem[];
   materialItemById: Map<string, MaterialItem>;
-  categoryById: Map<string, MaterialCategory>;
   balances: InventoryLedgerBalance[];
   balancesBySpaceId: Map<string, InventoryLedgerBalance[]>;
   pickJobs: PickJobView[];
@@ -98,7 +86,6 @@ export interface Warehouse3DDataset {
   dispatches: DispatchView[];
   deliveries: DeliveryView[];
   productionBatches: ProductionBatch[];
-  storageLocationByCode: Map<string, StorageLocation>;
 }
 
 function isWarehouseCode(value: string | undefined): value is WarehouseCode {
@@ -186,15 +173,12 @@ function buildDataset(): Warehouse3DDataset {
     .sort((a, b) => a.delivery.internalDeliveryNumber.localeCompare(b.delivery.internalDeliveryNumber));
 
   return {
-    storageLocations,
     warehouseSpaces,
     spaceById,
     spaceByCode,
     warehouseCodeBySpaceId,
-    materialCategories,
     materialItems,
     materialItemById: new Map(materialItems.map((item) => [item.id, item])),
-    categoryById: new Map(materialCategories.map((category) => [category.id, category])),
     balances: inventoryBalances,
     balancesBySpaceId,
     pickJobs,
@@ -202,7 +186,6 @@ function buildDataset(): Warehouse3DDataset {
     dispatches,
     deliveries,
     productionBatches,
-    storageLocationByCode: new Map(storageLocations.map((location) => [location.code, location])),
   };
 }
 
